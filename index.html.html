@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio | Hồ Hiền Mai - K71 Địa Lý Tự Nhiên</title>
+
+  <!-- Google Fonts: Tối ưu dấu tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Be Vietnam Pro"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            lavender: {
+              50: '#F7F3FA',
+              100: '#EFE6F5',
+              200: '#E2D2EC',
+              300: '#CDB4DB',
+              600: '#7C5A96',
+              700: '#64447D',
+            },
+            blush: {
+              50: '#FFF7FA',
+              100: '#FFE8F1',
+              200: '#FFD8E7',
+              300: '#FFC8DD',
+            },
+            rose: {
+              50: '#FFF4F8',
+              100: '#FFE1EC',
+              200: '#FFC7DC',
+              300: '#FFAFCC',
+              600: '#C44577',
+              700: '#A3325E',
+            },
+            ice: {
+              50: '#F3F9FF',
+              100: '#E2F1FF',
+              200: '#CEE8FF',
+              300: '#BDE0FE',
+            },
+            sky: {
+              50: '#EFF7FF',
+              100: '#DCEEFF',
+              200: '#C2E1FF',
+              300: '#A2D2FF',
+              600: '#2E72B8',
+              700: '#1F5996',
+            },
+            cream: '#FDF9FC'
+          },
+          boxShadow: {
+            'pastel': '0 14px 35px -10px rgba(205, 180, 219, 0.35), 0 8px 20px -8px rgba(162, 210, 255, 0.30)',
+            'card-hover': '0 20px 40px -12px rgba(255, 175, 204, 0.38), 0 10px 24px -10px rgba(162, 210, 255, 0.32)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      /* Con trỏ pixel-art chân cún không nền trắng */
+      --pixel-paw-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'><path d='M10 5h4v1h1v5h-1v1h-4v-1H9V6h1V5zm8 0h4v1h1v5h-1v1h-4v-1h-1V6h1V5zM5 11h4v1h1v5H9v1H5v-1H4v-5h1v-1zm18 0h4v1h1v5h-1v1h-4v-1h-1v-5h1v-1zM12 15h8v1h2v1h1v2h1v5h-1v1h-5v-1h-4v1H9v-1H8v-5h1v-2h1v-1h2v-1z' fill='%236E82CE'/><path d='M10 6h4v5h-4V6zm8 0h4v5h-4V6zM5 12h4v5H5v-5zm18 0h4v5h-4v-5z' fill='%23BDE0FE'/><path d='M10 9h4v2h-4V9zm8 0h4v2h-4V9zM5 15h4v2H5v-2zm18 0h4v2h-4v-2z' fill='%23A2D2FF'/><path d='M12 16h8v1h2v2h1v5h-5v-1h-4v1H9v-5h1v-2h2v-1z' fill='%23BDE0FE'/><path d='M10 18h12v1h1v5h-5v-1h-4v1H9v-5h1v-1z' fill='%23A2D2FF'/><path d='M9 21h14v3h-5v-1h-4v1H9v-3z' fill='%23CDB4DB'/><path d='M11 8h1v2h-1V8zm8 0h1v2h-1V8zM6 14h1v2H6v-2zm18 0h1v2h-1v-2zm-13 5h1v3h1v1h-2v-4z' fill='%23FFFFFF'/><path d='M15 20h1v1h-1v-1zm3 1h1v1h-1v-1zm-4 1h1v1h-1v-1zm6 0h1v1h-1v-1z' fill='%23FFFFFF'/></svg>") 16 14, auto;
+      --pixel-paw-hover: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'><path d='M10 5h4v1h1v5h-1v1h-4v-1H9V6h1V5zm8 0h4v1h1v5h-1v1h-4v-1h-1V6h1V5zM5 11h4v1h1v5H9v1H5v-1H4v-5h1v-1zm18 0h4v1h1v5h-1v1h-4v-1h-1v-5h1v-1zM12 15h8v1h2v1h1v2h1v5h-1v1h-5v-1h-4v1H9v-1H8v-5h1v-2h1v-1h2v-1z' fill='%23CC5E8B'/><path d='M10 6h4v5h-4V6zm8 0h4v5h-4V6zM5 12h4v5H5v-5zm18 0h4v5h-4v-5z' fill='%23FFC8DD'/><path d='M10 9h4v2h-4V9zm8 0h4v2h-4V9zM5 15h4v2H5v-2zm18 0h4v2h-4v-2z' fill='%23FFAFCC'/><path d='M12 16h8v1h2v2h1v5h-5v-1h-4v1H9v-5h1v-2h2v-1z' fill='%23FFC8DD'/><path d='M10 18h12v1h1v5h-5v-1h-4v1H9v-5h1v-1z' fill='%23FFAFCC'/><path d='M9 21h14v3h-5v-1h-4v1H9v-3z' fill='%23CDB4DB'/><path d='M11 8h1v2h-1V8zm8 0h1v2h-1V8zM6 14h1v2H6v-2zm18 0h1v2h-1v-2zm-13 5h1v3h1v1h-2v-4z' fill='%23FFFFFF'/><path d='M15 20h1v1h-1v-1zm3 1h1v1h-1v-1zm-4 1h1v1h-1v-1zm6 0h1v1h-1v-1z' fill='%23FFFFFF'/></svg>") 16 14, pointer;
+    }
+
+    html, body {
+      cursor: var(--pixel-paw-default);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    a, button, label, select, [role="button"], .cursor-pointer, [contenteditable="true"] {
+      cursor: var(--pixel-paw-hover) !important;
+    }
+
+    /* Nền chấm bi pastel - Chế độ Sáng */
+    .stationery-bg {
+      background-color: #FDF9FC;
+      background-image: 
+        radial-gradient(#FFAFCC 1.1px, transparent 1.1px),
+        radial-gradient(#A2D2FF 1.1px, #FDF9FC 1.1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* =====================================================================
+       CHẾ ĐỘ TỐI (DARK MODE) - HIỂN THỊ RÕ NÉT TOÀN BỘ CHỮ, THẺ, BẢNG, CODE
+       ===================================================================== */
+    html.dark body.stationery-bg {
+      background-color: #13111E;
+      background-image:
+        radial-gradient(rgba(255, 175, 204, 0.24) 1.1px, transparent 1.1px),
+        radial-gradient(rgba(162, 210, 255, 0.24) 1.1px, #13111E 1.1px);
+      color: #E2E8F0;
+    }
+
+    html.dark #envelope-screen {
+      background: linear-gradient(160deg, #171526 0%, #221A33 50%, #162133 100%) !important;
+    }
+
+    html.dark .envelope-flap {
+      background: linear-gradient(180deg, rgba(124, 90, 150, 0.85) 0%, rgba(196, 69, 119, 0.65) 55%, rgba(46, 114, 184, 0.72) 100%) !important;
+    }
+
+    /* Nền thẻ trắng -> Nền tím than đậm sang trọng */
+    html.dark .bg-white,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/85 {
+      background-color: rgba(29, 26, 46, 0.95) !important;
+      color: #E2E8F0;
+    }
+
+    /* Các khối nền pastel nhạt -> Tông tối có độ tương phản cao */
+    html.dark .bg-blush-50,
+    html.dark .bg-blush-50\/50,
+    html.dark .bg-blush-50\/60,
+    html.dark .bg-blush-50\/70,
+    html.dark .bg-blush-50\/90,
+    html.dark .bg-rose-50 {
+      background-color: #281E32 !important;
+    }
+
+    html.dark .bg-ice-50,
+    html.dark .bg-ice-50\/60,
+    html.dark .bg-ice-50\/70,
+    html.dark .bg-sky-50 {
+      background-color: #1A2639 !important;
+    }
+
+    html.dark .bg-lavender-50,
+    html.dark .bg-lavender-50\/60,
+    html.dark .bg-lavender-50\/70,
+    html.dark .bg-lavender-50\/90 {
+      background-color: #231D38 !important;
+    }
+
+    html.dark .bg-slate-50 {
+      background-color: #201D33 !important;
+    }
+
+    /* Các dải chuyển màu (Gradients) trong thẻ */
+    html.dark .from-blush-50,
+    html.dark .from-blush-50\/50,
+    html.dark .from-blush-50\/80,
+    html.dark .from-blush-50\/90,
+    html.dark .from-ice-50,
+    html.dark .from-lavender-50,
+    html.dark .from-white {
+      --tw-gradient-from: #241E36 var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgb(36 30 54 / 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+
+    html.dark .via-white,
+    html.dark .via-cream,
+    html.dark .via-blush-50\/40 {
+      --tw-gradient-stops: var(--tw-gradient-from), #1D1A2E var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+
+    html.dark .to-ice-50,
+    html.dark .to-ice-50\/40,
+    html.dark .to-ice-50\/50,
+    html.dark .to-ice-50\/70,
+    html.dark .to-ice-50\/90,
+    html.dark .to-blush-50,
+    html.dark .to-lavender-50 {
+      --tw-gradient-to: #1B253A var(--tw-gradient-to-position) !important;
+    }
+
+    /* Nhãn badge pastel đậm đà trong mode tối */
+    html.dark .bg-blush-100,
+    html.dark .bg-blush-200 {
+      background-color: #3D223B !important;
+    }
+    html.dark .bg-ice-100,
+    html.dark .bg-ice-200 {
+      background-color: #1D3552 !important;
+    }
+    html.dark .bg-lavender-100,
+    html.dark .bg-lavender-200 {
+      background-color: #31254D !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-200 {
+      background-color: #2B2742 !important;
+    }
+
+    /* Viền khung trong mode tối */
+    html.dark .border-lavender-200,
+    html.dark .border-lavender-300,
+    html.dark .border-lavender-100 {
+      border-color: #3D355C !important;
+    }
+    html.dark .border-rose-200,
+    html.dark .border-rose-300 {
+      border-color: #54304B !important;
+    }
+    html.dark .border-sky-200,
+    html.dark .border-sky-300 {
+      border-color: #2C486B !important;
+    }
+    html.dark .border-slate-200 {
+      border-color: #383354 !important;
+    }
+
+    /* Màu chữ sáng rõ trong mode tối */
+    html.dark .text-slate-800 {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slate-700 {
+      color: #E2E8F0 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+    html.dark .text-slate-400 {
+      color: #A5B4FC !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-600 {
+      color: #FFB3D1 !important;
+    }
+    html.dark .text-sky-700,
+    html.dark .text-sky-600 {
+      color: #A2D2FF !important;
+    }
+    html.dark .text-lavender-700,
+    html.dark .text-lavender-600 {
+      color: #DEC4F2 !important;
+    }
+
+    /* Thẻ code, input & bảng biểu trong mode tối */
+    html.dark code {
+      background-color: #292442 !important;
+      color: #BDE0FE !important;
+      border-color: #463E6B !important;
+    }
+    html.dark input {
+      background-color: #221E36 !important;
+      color: #F8FAFC !important;
+      border-color: #463E6B !important;
+    }
+    html.dark thead tr {
+      background: linear-gradient(90deg, #33223B, #2B2344, #1C2E47) !important;
+    }
+    html.dark tbody tr:hover {
+      background-color: rgba(205, 180, 219, 0.08) !important;
+    }
+    html.dark body.edit-mode [contenteditable="true"] {
+      background-color: #27223D !important;
+      color: #F8FAFC !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng nắp phong bì lá thư lật mở */
+    .envelope-flap {
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0.25;
+    }
+
+    .page-fade {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hiệu ứng sóng nhạc cho nút Piano ở góc dưới phải */
+    @keyframes musicPulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .music-playing-ring {
+      animation: musicPulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .pixel-paw-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      width: 26px;
+      height: 26px;
+      transform: translate(-50%, -50%);
+      animation: pixelPopFade 0.85s steps(12, end) forwards;
+    }
+    @keyframes pixelPopFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.75);
+      }
+      50% {
+        opacity: 0.9;
+        transform: translate(-50%, -82%) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -115%) scale(0.95);
+      }
+    }
+
+    body.edit-mode [contenteditable="true"] {
+      outline: 2px dashed #A2D2FF;
+      outline-offset: 4px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.9);
+      transition: all 0.2s ease;
+    }
+    body.edit-mode [contenteditable="true"]:focus {
+      outline: 2px solid #CDB4DB;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(205, 180, 219, 0.28);
+    }
+
+    .dropzone-highlight {
+      border-color: #2E72B8 !important;
+      background-color: #E2F1FF !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF7FA;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #13111E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #CDB4DB, #FFAFCC, #A2D2FF);
+      border-radius: 999px;
+    }
+
+    @media print {
+      #envelope-screen, #falling-petals-canvas, #floating-controls, header, .no-print {
+        display: none !important;
+      }
+      #portfolio-main {
+        display: block !important;
+        opacity: 1 !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #1e293b !important;
+      }
+      .shadow-pastel, .shadow-sm, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="stationery-bg text-slate-700 font-sans antialiased selection:bg-blush-300 selection:text-lavender-700 min-h-screen flex flex-col">
+
+  <!-- CANVAS HIỆU ỨNG BÔNG HOA NHỎ 5 CÁNH & LÁ PASTEL RƠI NHẸ NHÀNG -->
+  <canvas id="falling-petals-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- CỤM NÚT TRÒN GÓC DƯỚI PHẢI: CHẾ ĐỘ SÁNG/TỐI & NHẠC NỀN PIANO          -->
+  <!-- ===================================================================== -->
+  <div id="floating-controls" class="fixed bottom-5 right-5 z-[70] flex items-center gap-3 no-print">
+    <!-- Nút tròn Sáng / Tối -->
+    <button
+      id="btn-theme-toggle"
+      onclick="toggleDarkMode()"
+      aria-label="Chuyển đổi chế độ Sáng / Tối"
+      title="Chuyển chế độ Sáng / Tối"
+      class="relative w-12 h-12 rounded-full bg-white/95 border-2 border-lavender-300 text-lavender-700 shadow-pastel hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
+    >
+      <i id="icon-theme-sun" data-lucide="sun" class="w-5 h-5 text-amber-500"></i>
+      <i id="icon-theme-moon" data-lucide="moon" class="w-5 h-5 text-sky-600 hidden"></i>
+    </button>
+
+    <!-- Nút tròn Nhạc nền Piano (hình nốt nhạc ở giữa) -->
+    <button
+      id="btn-music-toggle"
+      onclick="togglePianoMusic()"
+      aria-label="Bật / Tắt nhạc nền Piano"
+      title="Bật / Tắt nhạc nền Piano nhẹ nhàng"
+      class="relative w-12 h-12 rounded-full bg-gradient-to-br from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white border-2 border-white shadow-pastel hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
+    >
+      <span id="music-ring" class="hidden absolute inset-0 rounded-full border-2 border-[#FFAFCC] music-playing-ring pointer-events-none"></span>
+      <!-- Biểu tượng nốt nhạc ở chính giữa -->
+      <svg id="icon-music-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <!-- Dấu gạch chéo nhỏ khi tắt nhạc -->
+      <span id="music-muted-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-slate-700 text-white text-[9px] font-bold flex items-center justify-center border border-white">
+        ✕
+      </span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MÀN HÌNH LÁ THƯ MỞ ĐẦU (ENVELOPE COVER)                            -->
+  <!-- ===================================================================== -->
+  <section id="envelope-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#BDE0FE]/75 via-[#CDB4DB]/35 to-[#FFC8DD]/80 overflow-y-auto transition-all duration-700">
+    <div class="pointer-events-none fixed top-6 left-6 w-28 h-28 rounded-full bg-[#A2D2FF]/45 blur-2xl"></div>
+    <div class="pointer-events-none fixed bottom-8 right-8 w-36 h-36 rounded-full bg-[#FFAFCC]/45 blur-2xl"></div>
+
+    <div id="envelope-wrapper" class="relative w-full max-w-xl animate-float my-auto">
+      <div class="flex items-center justify-between mb-3 px-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium px-3 py-1 rounded-full bg-white/90 border border-sky-300 text-sky-700 shadow-sm">
+          <i data-lucide="sprout" class="w-3.5 h-3.5 text-sky-600"></i>
+          VNU-HUS • K71ĐLTN
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium px-3 py-1 rounded-full bg-white/90 border border-lavender-300 text-lavender-700 shadow-sm">
+          <span>🐾</span>
+          DIGITAL PORTFOLIO 2026
+        </span>
+      </div>
+
+      <!-- Khung phong bì lá thư -->
+      <div class="relative bg-white rounded-3xl border-2 border-lavender-300 shadow-pastel overflow-hidden">
+        <!-- Nắp tam giác phong bì (mở ra khi nhấn) -->
+        <div class="envelope-flap absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-[#CDB4DB]/85 via-[#FFC8DD]/90 to-[#BDE0FE]/85 z-10 pointer-events-none"></div>
+        <!-- Viền thư sọc màu airmail pastel -->
+        <div class="h-2.5 w-full bg-[repeating-linear-gradient(45deg,#CDB4DB,#CDB4DB_12px,#FFFFFF_12px,#FFFFFF_20px,#FFAFCC_20px,#FFAFCC_32px,#FFFFFF_32px,#FFFFFF_40px,#A2D2FF_40px,#A2D2FF_52px,#FFFFFF_52px,#FFFFFF_60px)]"></div>
+
+        <!-- Tem thư trang trí góc trên phải -->
+        <div class="hidden sm:flex absolute top-5 right-6 z-20 flex-col items-center justify-center w-14 h-16 rounded-lg bg-white/90 border-2 border-dashed border-rose-300 shadow-xs rotate-3 pointer-events-none">
+          <span class="text-lg">🌸</span>
+          <span class="text-[9px] font-mono font-bold text-rose-600 tracking-tighter">HUS-2026</span>
+        </div>
+
+        <div class="relative z-20 pt-10 pb-8 px-6 sm:px-10">
+          <!-- Con dấu sáp mở lá thư -->
+          <div class="flex justify-center mb-5">
+            <button onclick="openLetter()" aria-label="Mở lá thư" class="group relative w-16 h-16 rounded-full bg-gradient-to-br from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white shadow-lg flex items-center justify-center ring-4 ring-blush-200 hover:scale-110 transition-transform duration-300 cursor-pointer">
+              <i data-lucide="heart" class="w-7 h-7 fill-white/90 group-hover:scale-110 transition-transform"></i>
+              <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-ice-200 border-2 border-white flex items-center justify-center text-xs shadow-xs">
+                🐾
+              </span>
+            </button>
+          </div>
+
+          <!-- Tiêu đề chính trên phong bì: chỉ để Digital Portfolio -->
+          <div class="text-center mb-6">
+            <h1 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-800 editable-field" data-edit-id="env-title">
+              Digital Portfolio
+            </h1>
+          </div>
+
+          <!-- Tờ giấy thông tin người gửi bên trong phong bì -->
+          <div class="bg-gradient-to-br from-blush-50/90 via-white to-ice-50/90 rounded-2xl border border-lavender-200 p-5 sm:p-6 space-y-3.5 shadow-inner">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2.5 border-b border-dashed border-rose-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="user-round" class="w-3.5 h-3.5 text-rose-600"></i> Họ và tên
+              </span>
+              <span class="font-heading font-bold text-base sm:text-lg text-rose-700 editable-field" data-edit-id="env-name">Hồ Hiền Mai</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2.5 border-b border-dashed border-sky-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-sky-600"></i> Lớp
+              </span>
+              <span class="font-medium text-slate-800 editable-field" data-edit-id="env-class">K71 Địa lý Tự nhiên</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2.5 border-b border-dashed border-lavender-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="id-card" class="w-3.5 h-3.5 text-lavender-600"></i> Mã sinh viên
+              </span>
+              <span class="font-mono font-semibold text-slate-800 bg-white px-2.5 py-0.5 rounded-md border border-lavender-300 editable-field" data-edit-id="env-mssv">26001845</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1 pb-2.5 border-b border-dashed border-sky-200">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 shrink-0 mt-0.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-600"></i> Tên học phần
+              </span>
+              <span class="font-medium text-slate-800 sm:text-right editable-field" data-edit-id="env-course">Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 shrink-0 mt-0.5">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-rose-600"></i> Tên trường
+              </span>
+              <span class="font-medium text-slate-800 sm:text-right editable-field" data-edit-id="env-school">Trường Đại học Khoa học Tự nhiên – ĐHQGHN</span>
+            </div>
+          </div>
+
+          <div class="mt-7 text-center">
+            <button onclick="openLetter()" class="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 rounded-full font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] hover:opacity-95 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+              <i data-lucide="mail-open" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+              <span>Mở lá thư</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <p class="text-xs text-slate-400 mt-2.5">Nhấn vào con dấu sáp hoặc nút phía trên để mở nội dung</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. NỘI DUNG CHÍNH CỦA DIGITAL PORTFOLIO (HIỆN RA SAU KHI MỞ THƯ)      -->
+  <!-- ===================================================================== -->
+  <div id="portfolio-main" class="hidden opacity-0 transition-opacity duration-700 flex-1 flex flex-col">
+    
+    <!-- Thanh điều hướng dính -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-lavender-200 shadow-sm no-print">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <button onclick="navigateTo('intro')" class="flex items-center gap-2.5 text-left group cursor-pointer">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#FFC8DD] via-[#CDB4DB]/40 to-[#BDE0FE] border border-lavender-300 flex items-center justify-center text-lavender-700 group-hover:scale-105 transition-transform">
+            <span>🐾</span>
+          </div>
+          <div>
+            <p class="font-heading font-bold text-sm sm:text-base text-slate-800 leading-tight">Hồ Hiền Mai</p>
+            <p class="text-[11px] font-mono text-sky-700">K71 Địa lý Tự nhiên • 26001845</p>
+          </div>
+        </button>
+
+        <nav aria-label="Điều hướng chính" class="flex items-center gap-1.5 sm:gap-2 bg-blush-50/90 p-1 rounded-full border border-rose-200">
+          <button id="nav-intro" onclick="navigateTo('intro')" class="nav-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Giới thiệu</span>
+          </button>
+          <button id="nav-projects" onclick="navigateTo('projects')" class="nav-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="folder-heart" class="w-3.5 h-3.5"></i>
+            <span>Dự án</span>
+          </button>
+          <button id="nav-summary" onclick="navigateTo('summary')" class="nav-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="book-heart" class="w-3.5 h-3.5"></i>
+            <span>Tổng kết</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-toggle-petals" onclick="togglePetalsEffect()" class="inline-flex items-center gap-1 text-xs font-heading font-semibold px-2.5 py-1.5 rounded-full bg-blush-100 hover:bg-blush-200 text-rose-700 border border-rose-200 transition-colors cursor-pointer" title="Bật/Tắt hiệu ứng hoa & lá rơi">
+            <span>🌸</span>
+            <span id="label-toggle-petals" class="hidden sm:inline">Hoa & lá rơi</span>
+          </button>
+
+          <button id="btn-toggle-edit" onclick="toggleEditMode()" class="inline-flex items-center gap-1 text-xs font-heading font-semibold px-2.5 py-1.5 rounded-full bg-lavender-100 hover:bg-lavender-200 text-lavender-700 border border-lavender-300 transition-colors cursor-pointer" title="Bật/Tắt chế độ tự chỉnh sửa">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span id="label-toggle-edit">Chỉnh sửa</span>
+          </button>
+
+          <button onclick="exportEditedHtml()" class="inline-flex items-center gap-1 text-xs font-heading font-semibold px-2.5 py-1.5 rounded-full bg-ice-100 hover:bg-ice-200 text-sky-700 border border-sky-300 transition-colors cursor-pointer" title="Tải về file HTML đã lưu toàn bộ nội dung và ảnh">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Lưu HTML</span>
+          </button>
+
+          <button onclick="closeLetter()" title="Xem lại bìa thư" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-full bg-white hover:bg-blush-50 text-slate-600 border border-lavender-200 transition-colors cursor-pointer">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span class="hidden lg:inline">Bìa thư</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Khung nội dung chính -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      
+      <!-- ================================================================= -->
+      <!-- TRANG 1: TRANG GIỚI THIỆU (TRANG CHỦ)                             -->
+      <!-- ================================================================= -->
+      <div id="view-intro" class="page-view page-fade space-y-8">
+        <div class="relative bg-white rounded-3xl border-2 border-lavender-200 shadow-pastel overflow-hidden">
+          <div class="h-2 bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]"></div>
+          <div class="p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+              
+              <!-- KHUNG ẢNH CHÂN DUNG BẢN THÂN (TẢI TỪ MÁY / KÉO THẢ / DÁN URL) -->
+              <div id="intro-avatar-container" class="relative shrink-0 flex flex-col items-center">
+                <!-- Nội dung khung ảnh sẽ được render tự động qua renderIntroAvatar() -->
+              </div>
+
+              <div class="space-y-3 flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blush-100 text-rose-700 border border-rose-200">
+                  <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                  <span>Phần I • Trang Giới thiệu & Hồ sơ Năng lực Số</span>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 editable-field" data-edit-id="intro-heading">
+                  Xin chào! Mình là <span class="text-rose-600">Hồ Hiền Mai</span> 🌸
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base editable-field" data-edit-id="intro-bio">
+                  Mình là sinh viên năm nhất chuyên ngành <strong class="text-sky-700 font-semibold">Địa lý Tự nhiên (Lớp K71ĐLTN, MSSV: 26001845)</strong> tại <strong class="text-slate-800 font-semibold">Trường Đại học Khoa học Tự nhiên – Đại học Quốc gia Hà Nội</strong>. Là một người trẻ yêu thích khám phá công nghệ mới, mình luôn tìm kiếm những phương pháp học tập hiện đại giúp tối ưu hóa thời gian và nâng cao chất lượng công việc.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                  <span class="text-xs font-semibold text-slate-400 mr-1">Sở thích cá nhân:</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-blush-100 text-rose-700 border border-rose-200 editable-field" data-edit-id="hobby-1">🎧 Nghe nhạc</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-ice-100 text-sky-700 border border-sky-300 editable-field" data-edit-id="hobby-2">📚 Đọc sách</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-lavender-100 text-lavender-700 border border-lavender-300 editable-field" data-edit-id="hobby-3">✈️ Du lịch</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-ice-100 text-sky-700 border border-sky-300 editable-field" data-edit-id="hobby-4">🎮 Chơi game</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl border border-sky-300 p-6 sm:p-7 shadow-sm hover:shadow-pastel transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-ice-200 text-sky-700 flex items-center justify-center mb-4">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-800 mb-4 editable-field" data-edit-id="goal-col1-title">
+                Mục tiêu Học tập & Định hướng Phát triển Cá nhân
+              </h3>
+              
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-ice-50 border border-sky-200">
+                  <p class="text-xs font-heading font-bold uppercase tracking-wider text-sky-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-600"></i>
+                    Mục tiêu trong học phần
+                  </p>
+                  <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="goal-col1-p1">
+                    Nắm vững nền tảng tư duy số, làm chủ các công cụ quản lý dữ liệu khoa học, khai thác thông tin học thuật chính xác, hợp tác trực tuyến hiệu quả và ứng dụng AI thông minh, có trách nhiệm.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-blush-50 border border-rose-200">
+                  <p class="text-xs font-heading font-bold uppercase tracking-wider text-rose-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="rocket" class="w-4 h-4 text-rose-600"></i>
+                    Định hướng phát triển dài hạn
+                  </p>
+                  <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="goal-col1-p2">
+                    Hình thành năng lực tự học suốt đời, xây dựng tác phong làm việc chuyên nghiệp trong môi trường số và ứng dụng công nghệ hiện đại vào nghiên cứu chuyên ngành <strong>Địa lý Tự nhiên</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-rose-300 p-6 sm:p-7 shadow-sm hover:shadow-pastel transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blush-200 text-rose-700 flex items-center justify-center mb-4">
+                <i data-lucide="folder-kanban" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-800 mb-4 editable-field" data-edit-id="goal-col2-title">
+                Mục tiêu của Digital Portfolio
+              </h3>
+
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-lavender-50 border border-lavender-200">
+                  <p class="text-xs font-heading font-bold uppercase tracking-wider text-lavender-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-lavender-600"></i>
+                    1. Hệ thống hóa 6 bài tập thành phần
+                  </p>
+                  <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="goal-col2-p1">
+                    Hệ thống hóa kiến thức và kỹ năng thực hành từ <strong>6 bài tập thành phần (Bài 1 – Bài 6)</strong> trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em> thành một sản phẩm thống nhất, trực quan.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-ice-50 border border-sky-200">
+                  <p class="text-xs font-heading font-bold uppercase tracking-wider text-sky-700 mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="share-2" class="w-4 h-4 text-sky-600"></i>
+                    2. Lưu trữ & chia sẻ năng lực cá nhân
+                  </p>
+                  <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="goal-col2-p2">
+                    Tạo lập không gian lưu trữ trực tuyến chuyên nghiệp phục vụ công tác đánh giá học phần trước giảng viên, đồng thời làm hồ sơ năng lực số phục vụ học tập và nghiên cứu trong tương lai.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-dashed border-lavender-200 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Khám phá chi tiết 6 bài thực hành</span>
+              <button onclick="navigateTo('projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] hover:opacity-95 shadow-sm hover:shadow transition-all cursor-pointer">
+                <span>Xem Phần II • Trang Dự án</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TRANG 2: TRANG DỰ ÁN (6 BÀI TẬP THÀNH PHẦN)                       -->
+      <!-- ================================================================= -->
+      <div id="view-projects" class="page-view hidden page-fade space-y-6">
+        
+        <!-- 2A. DANH SÁCH THẺ DỰ ÁN -->
+        <div id="projects-hub" class="space-y-6">
+          <div class="bg-white rounded-3xl border border-lavender-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-ice-200 text-sky-700 mb-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Phần II • Danh Mục 6 Bài Thực Hành (Bài 1 – Bài 6)
+              </span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 editable-field" data-edit-id="projects-hub-title">
+                Dự án & Các Bài Tập Thành Phần
+              </h2>
+              <p class="text-sm text-slate-500 mt-1">
+                Chọn từng bài tập (Bài 1 đến Bài 6) để xem chi tiết từng phần thực hành & minh chứng, hoặc nhấn <strong>Xem tất cả 6 bài</strong> để đối chiếu tổng thể.
+              </p>
+            </div>
+            <div class="shrink-0 flex flex-wrap items-center gap-2 no-print">
+              <button onclick="openAllProjectsOverview()" class="inline-flex items-center gap-1.5 text-xs font-heading font-semibold bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white px-4 py-2.5 rounded-2xl shadow-sm hover:opacity-95 transition-all cursor-pointer">
+                <i data-lucide="layout-list" class="w-4 h-4"></i>
+                <span>Xem tất cả 6 bài</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Render tự động -->
+          </div>
+        </div>
+
+        <!-- 2B. TRANG CON CHI TIẾT TỪNG BÀI -->
+        <div id="project-detail" class="hidden page-fade space-y-6">
+          <div class="bg-white rounded-2xl border border-lavender-200 p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+            <button onclick="showProjectsHub()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-semibold text-rose-700 hover:text-rose-600 px-3 py-1.5 rounded-xl hover:bg-blush-50 transition-colors w-fit cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Quay lại Danh sách 6 Bài</span>
+            </button>
+
+            <div id="subpage-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+              <!-- Render tự động -->
+            </div>
+          </div>
+
+          <article id="project-detail-content" class="bg-white rounded-3xl border-2 border-lavender-200 shadow-pastel overflow-hidden">
+            <!-- Render tự động -->
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TRANG 3: TRANG TỔNG KẾT & CHIÊM NGHIỆM CÁ NHÂN                    -->
+      <!-- ================================================================= -->
+      <div id="view-summary" class="page-view hidden page-fade space-y-7">
+        <div class="bg-white rounded-3xl border-2 border-sky-300 p-6 sm:p-8 shadow-pastel">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-lavender-100 text-lavender-700 mb-2">
+            <i data-lucide="feather" class="w-3.5 h-3.5"></i> Phần III • Tổng kết & Chiêm nghiệm Cuối học phần
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 editable-field" data-edit-id="summary-title">
+            Tổng kết Hành trình Xây dựng Digital Portfolio
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed editable-field" data-edit-id="summary-subtitle">
+            Nhìn lại chặng đường kết nối 6 bài thực hành thành phần từ quản trị dữ liệu cơ bản đến làm chủ trí tuệ nhân tạo có trách nhiệm trong học tập và nghiên cứu Địa lý Tự nhiên.
+          </p>
+        </div>
+
+        <!-- Bảng tổng hợp nhanh giá trị cốt lõi qua 6 bài thực hành -->
+        <section class="bg-white rounded-3xl border border-lavender-200 p-6 sm:p-8 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-lavender-100 text-lavender-700 flex items-center justify-center shrink-0">
+              <i data-lucide="table-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-800">
+                Bảng Tổng Hợp Giá Trị Cốt Lõi Qua 6 Bài Thực Hành (Bài 1 – Bài 6)
+              </h3>
+              <p class="text-xs text-slate-500">Hệ thống hóa năng lực số đạt được xuyên suốt học phần</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-lavender-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-gradient-to-r from-blush-100 via-lavender-100 to-ice-100 text-slate-800 font-heading">
+                  <th class="py-3 px-4 border-b border-lavender-200 whitespace-nowrap">Bài thực hành</th>
+                  <th class="py-3 px-4 border-b border-lavender-200">Chủ đề thực hành</th>
+                  <th class="py-3 px-4 border-b border-lavender-200">Công cụ & Phương pháp</th>
+                  <th class="py-3 px-4 border-b border-lavender-200">Giá trị cốt lõi đạt được</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-lavender-100 text-slate-600">
+                <tr class="hover:bg-blush-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-rose-700 whitespace-nowrap">Bài 1</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">Thao tác cơ bản với tệp tin và thư mục</td>
+                  <td class="py-3 px-4">Windows File Explorer (11 bước chuẩn)</td>
+                  <td class="py-3 px-4">Quản lý cây thư mục phân tầng ngăn nắp, đặt tên tệp không dấu chuẩn hóa, sao chép, di chuyển & khôi phục dữ liệu an toàn.</td>
+                </tr>
+                <tr class="hover:bg-ice-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-sky-700 whitespace-nowrap">Bài 2</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">Tìm kiếm và đánh giá thông tin học thuật</td>
+                  <td class="py-3 px-4">Google Scholar, ResearchGate, Bộ TN&MT, World Bank</td>
+                  <td class="py-3 px-4">Sử dụng linh hoạt 5 toán tử tìm kiếm nâng cao và tiêu chí đánh giá độ tin cậy để sàng lọc 10 nguồn khoa học về BĐKH – không khí Hà Nội.</td>
+                </tr>
+                <tr class="hover:bg-lavender-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-lavender-700 whitespace-nowrap">Bài 3</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">Viết Prompt hiệu quả cho tác vụ học tập</td>
+                  <td class="py-3 px-4">Google Gemini (9 Prompt / 3 cấp độ)</td>
+                  <td class="py-3 px-4">Nắm vững công thức Bối cảnh + Nhiệm vụ + Định dạng + Giới hạn, hiểu cơ chế phản hồi của AI và 4 nguyên tắc thiết kế câu lệnh tối ưu.</td>
+                </tr>
+                <tr class="hover:bg-blush-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-rose-700 whitespace-nowrap">Bài 4</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">Công cụ hợp tác trực tuyến cho dự án nhóm</td>
+                  <td class="py-3 px-4">Trello, Google Docs, Google Drive, Messenger</td>
+                  <td class="py-3 px-4">Điều phối chiến dịch An toàn thông tin số hoàn thành 100% đúng hạn (12/12 tasks) và chuẩn hóa 20/20 tệp tin.</td>
+                </tr>
+                <tr class="hover:bg-ice-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-sky-700 whitespace-nowrap">Bài 5</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">AI tạo sinh hỗ trợ sáng tạo nội dung số</td>
+                  <td class="py-3 px-4">Gemini, DALL·E, Canva AI</td>
+                  <td class="py-3 px-4">Sản xuất Infographic “5 Thói Quen Giúp Giảm Rác Thải Nhựa” kết hợp sức mạnh AI và biên tập thẩm mỹ thủ công.</td>
+                </tr>
+                <tr class="hover:bg-lavender-50/50">
+                  <td class="py-3 px-4 font-mono font-bold text-lavender-700 whitespace-nowrap">Bài 6</td>
+                  <td class="py-3 px-4 font-semibold text-slate-800">Sử dụng AI có trách nhiệm trong học thuật</td>
+                  <td class="py-3 px-4">Chính sách AI ĐHQGHN, UNESCO, WEF</td>
+                  <td class="py-3 px-4">Thực hành phản biện nội dung AI, trích dẫn minh bạch và xác lập bộ 6 nguyên tắc liêm chính học thuật cá nhân.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Phần 1: Trải nghiệm và cảm nhận cá nhân -->
+        <section class="bg-white rounded-3xl border border-rose-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-blush-200 text-rose-700 flex items-center justify-center shrink-0">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-800">
+              1. Trải nghiệm và Cảm nhận Cá nhân
+            </h3>
+          </div>
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-blush-50 via-cream to-ice-50 border border-lavender-200 text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 editable-field" data-edit-id="summary-exp">
+            <p>
+              Quá trình xây dựng Digital Portfolio từ 6 bài tập thành phần là một trải nghiệm học tập rất mới mẻ và giàu tính thực tế. Thay vì làm từng bài tập rời rạc rồi cất vào thư mục máy tính, việc biên tập, hệ thống hóa và trình bày lại toàn bộ sản phẩm trên một trang web cá nhân giúp mình nhìn thấy rõ bức tranh toàn cảnh về sự tiến bộ của bản thân qua từng chương học.
+            </p>
+            <p>
+              Mình cảm thấy hào hứng khi tự tay thiết kế không gian số mang dấu ấn cá nhân dịu dàng, chỉn chu và biến kết quả học tập của học phần thành một sản phẩm tri thức có giá trị sử dụng lâu dài cho chuyên ngành Địa lý Tự nhiên.
+            </p>
+          </div>
+        </section>
+
+        <!-- Phần 2: Những kiến thức và kỹ năng quan trọng nhất đã học được -->
+        <section class="bg-white rounded-3xl border border-sky-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-ice-200 text-sky-700 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-800">
+              2. Những Kiến thức & Kỹ năng Quan trọng Nhất Đã Học Được
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-ice-50 border border-sky-200 hover:-translate-y-1 transition-transform duration-300">
+              <div class="w-9 h-9 rounded-xl bg-white text-sky-700 flex items-center justify-center shadow-sm mb-3">
+                <i data-lucide="folder-tree" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-heading font-bold text-base text-sky-700 mb-2 editable-field" data-edit-id="skill-1-t">
+                Tư duy quản trị thông tin khoa học
+              </h4>
+              <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="skill-1-d">
+                Từ việc sắp xếp cây thư mục phân tầng ngăn nắp, đặt tên tệp không dấu chuẩn hóa đến kỹ năng dùng bộ toán tử chuyên sâu và sàng lọc tài liệu học thuật chuẩn xác thay vì tìm kiếm cảm tính.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-blush-50 border border-rose-200 hover:-translate-y-1 transition-transform duration-300">
+              <div class="w-9 h-9 rounded-xl bg-white text-rose-700 flex items-center justify-center shadow-sm mb-3">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-heading font-bold text-base text-rose-700 mb-2 editable-field" data-edit-id="skill-2-t">
+                Năng lực làm chủ công cụ AI tạo sinh
+              </h4>
+              <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="skill-2-d">
+                Hiểu bản chất cách giao tiếp với AI thông qua kỹ thuật viết Prompt có cấu trúc (Bối cảnh – Nhiệm vụ – Định dạng – Giới hạn), biết tận dụng AI hỗ trợ học tập, sáng tạo nội dung nhưng luôn giữ vững tư duy phản biện và 6 nguyên tắc liêm chính học thuật.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-lavender-50 border border-lavender-200 hover:-translate-y-1 transition-transform duration-300">
+              <div class="w-9 h-9 rounded-xl bg-white text-lavender-700 flex items-center justify-center shadow-sm mb-3">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-heading font-bold text-base text-lavender-700 mb-2 editable-field" data-edit-id="skill-3-t">
+                Kỹ năng hợp tác & trình bày số
+              </h4>
+              <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="skill-3-d">
+                Biết vận hành đồng bộ hệ sinh thái công cụ trực tuyến (Trello, Google Docs, Google Drive, Messenger) để phối hợp nhóm hiệu quả và nắm vững cách tổ chức bố cục nội dung trực quan trên nền tảng web.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phần 3: Điểm tâm đắc nhất & Thách thức đã gặp phải -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl border border-rose-200 p-6 sm:p-7 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-heading font-bold bg-blush-200 text-rose-700 mb-4">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-rose-600"></i>
+              <span>Điểm Tâm Đắc Nhất & Định Hướng Tương Lai</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed editable-field" data-edit-id="summary-fav">
+              Điều khiến mình tâm đắc nhất chính là <strong class="text-slate-800">sự kết nối liền mạch giữa lý thuyết và thực hành</strong>: mỗi bài tập nhỏ đều giải quyết một vấn đề thực tế trong đời sống sinh viên. Trong tương lai, mình sẽ áp dụng trực tiếp bộ kỹ năng này để quản lý dữ liệu bản đồ GIS, tra cứu tài liệu viễn thám – khí hậu học, điều phối nhóm thực địa và ứng dụng AI minh bạch trong nghiên cứu khoa học sinh viên ngành <strong>Địa lý Tự nhiên</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-sky-200 p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-heading font-bold bg-ice-200 text-sky-700">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Thách Thức Gặp Phải & Cách Khắc Phục</span>
+            </div>
+            
+            <div class="p-4 rounded-2xl bg-blush-50 border border-rose-200">
+              <p class="text-xs font-heading font-bold uppercase tracking-wider text-rose-700 mb-1">Thách thức:</p>
+              <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="summary-chal">
+                Ban đầu mình gặp lúng túng trong việc lựa chọn bố cục trang web sao cho vừa sinh động, thẩm mỹ lại vừa đảm bảo tính nghiêm túc, dễ đọc; đồng thời gặp khó khăn khi đồng bộ quyền chia sẻ công khai các tệp đính kèm (ảnh minh chứng, tài liệu PDF) để người xem không bị lỗi truy cập.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-ice-50 border border-sky-200">
+              <p class="text-xs font-heading font-bold uppercase tracking-wider text-sky-700 mb-1">Cách khắc phục:</p>
+              <p class="text-sm text-slate-600 leading-relaxed editable-field" data-edit-id="summary-fix">
+                Mình đã phác thảo khung nội dung ra văn bản trước khi đưa lên web, trình bày từng bài theo đúng cấu trúc từng bước minh chứng rõ ràng và kiểm tra kỹ toàn bộ liên kết chia sẻ bằng trình duyệt ẩn danh trước khi hoàn thiện bản nộp.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="mt-auto bg-white/90 border-t border-lavender-200 py-6 px-4">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#CDB4DB]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FFAFCC]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#A2D2FF]"></span>
+          <span class="font-medium text-slate-700">Hồ Hiền Mai (26001845) • Lớp K71 Địa lý Tự nhiên</span>
+        </div>
+        <p class="text-center sm:text-right">
+          Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo • Trường ĐHKHTN – ĐHQGHN
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Input ẩn dùng chung để tải ảnh từ máy vào từng khung -->
+  <input id="global-image-file-input" type="file" accept="image/*" class="hidden" onchange="handleGlobalFileChange(event)" />
+
+  <!-- Modal dán URL hình ảnh -->
+  <div id="image-url-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs no-print">
+    <div class="bg-white rounded-3xl border-2 border-lavender-300 shadow-pastel max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-heading font-bold text-base text-slate-800">🔗 Dán đường dẫn URL hình ảnh</h3>
+        <button onclick="closeImageUrlModal()" class="w-7 h-7 rounded-full bg-blush-200 text-rose-700 text-xs font-bold flex items-center justify-center">✕</button>
+      </div>
+      <input id="image-url-input" type="url" placeholder="https://example.com/anh-chan-dung.png" class="w-full px-4 py-2.5 rounded-2xl bg-blush-50/50 border border-lavender-300 focus:border-sky-600 focus:outline-none text-sm" />
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeImageUrlModal()" class="px-4 py-2 rounded-full text-xs font-heading font-semibold bg-slate-100 text-slate-600">Hủy</button>
+        <button onclick="confirmImageUrlModal()" class="px-5 py-2 rounded-full text-xs font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]">Chèn ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast-notify" class="fixed bottom-20 right-5 z-[80] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-800 text-white text-xs font-heading font-semibold shadow-lg border border-lavender-300 no-print">
+    <span>🐾</span>
+    <span id="toast-notify-text">Đã lưu thay đổi!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. DỮ LIỆU & XỬ LÝ TƯƠNG TÁC (LÁ THƯ + AVATAR + 6 BÀI + PIANO)        -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'portfolio_hohienmai_6bai_v9';
+    const IMAGES_STORAGE_KEY = 'portfolio_hohienmai_images_v9';
+    const THEME_STORAGE_KEY = 'portfolio_hohienmai_theme_v1';
+
+    const BAKED_IMAGES = {};
+
+    let imageSlotsData = {};
+    try {
+      const savedImgs = JSON.parse(localStorage.getItem(IMAGES_STORAGE_KEY) || '{}');
+      imageSlotsData = Object.assign({}, BAKED_IMAGES, savedImgs);
+    } catch (e) {
+      imageSlotsData = Object.assign({}, BAKED_IMAGES);
+    }
+
+    let activeUploadSlotId = null;
+    let activeUrlSlotId = null;
+    let currentProjectId = null;
+    let currentStepFilter = 'all';
+    let isAllOverviewMode = false;
+
+    // =========================================================================
+    // KHUNG ẢNH CHÂN DUNG BẢN THÂN Ở PHẦN GIỚI THIỆU
+    // =========================================================================
+    function renderIntroAvatar() {
+      const container = document.getElementById('intro-avatar-container');
+      if (!container) return;
+
+      const avatarSrc = imageSlotsData['intro-avatar'] || '';
+
+      if (avatarSrc) {
+        container.innerHTML = `
+          <div
+            class="relative w-36 h-44 sm:w-40 sm:h-48 rounded-3xl bg-gradient-to-br from-[#FFC8DD] via-cream to-[#BDE0FE] border-2 border-lavender-300 shadow-pastel overflow-hidden group transition-all"
+            ondragover="event.preventDefault(); this.classList.add('dropzone-highlight')"
+            ondragleave="this.classList.remove('dropzone-highlight')"
+            ondrop="handleSlotDrop(event, 'intro-avatar')"
+          >
+            <img src="${avatarSrc}" alt="Ảnh chân dung Hồ Hiền Mai" class="w-full h-full object-cover" />
+            <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/90 text-sky-700 border border-sky-300 shadow-xs">
+              VNU-HUS
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-center gap-1.5 no-print">
+            <button type="button" onclick="triggerSlotFileUpload('intro-avatar')" class="px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold bg-ice-100 hover:bg-ice-200 text-sky-700 border border-sky-300 transition-colors" title="Đổi ảnh từ máy">
+              Đổi ảnh
+            </button>
+            <button type="button" onclick="openImageUrlModal('intro-avatar')" class="px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold bg-lavender-100 hover:bg-lavender-200 text-lavender-700 border border-lavender-300 transition-colors" title="Đổi bằng đường dẫn URL">
+              URL
+            </button>
+            <button type="button" onclick="removeSlotImage('intro-avatar')" class="w-6 h-6 rounded-full text-[11px] font-bold bg-blush-100 hover:bg-blush-200 text-rose-700 border border-rose-200 flex items-center justify-center transition-colors" title="Gỡ ảnh chân dung">
+              ✕
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div
+            onclick="triggerSlotFileUpload('intro-avatar')"
+            ondragover="event.preventDefault(); this.classList.add('dropzone-highlight')"
+            ondragleave="this.classList.remove('dropzone-highlight')"
+            ondrop="handleSlotDrop(event, 'intro-avatar')"
+            title="Nhấn hoặc kéo thả ảnh chân dung vào đây"
+            class="relative w-36 h-44 sm:w-40 sm:h-48 rounded-3xl bg-gradient-to-br from-[#FFC8DD]/75 via-cream to-[#BDE0FE]/75 border-2 border-dashed border-lavender-300 hover:border-rose-400 flex flex-col items-center justify-center p-3 text-center shadow-sm hover:shadow-pastel transition-all cursor-pointer group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-white/90 border border-lavender-200 text-rose-600 flex items-center justify-center shadow-xs mb-2 group-hover:scale-110 transition-transform">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <p class="font-heading font-bold text-xs text-slate-800">Ảnh bản thân</p>
+            <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">Nhấn hoặc kéo thả ảnh vào đây</p>
+            <span class="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-ice-200 text-sky-700 border border-sky-300 shadow-xs">
+              K71ĐLTN
+            </span>
+          </div>
+          <div class="mt-3 flex items-center justify-center gap-1.5 no-print">
+            <button type="button" onclick="triggerSlotFileUpload('intro-avatar')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] hover:opacity-95 shadow-xs transition-all">
+              <span>📁</span> <span>Tải ảnh</span>
+            </button>
+            <button type="button" onclick="openImageUrlModal('intro-avatar')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold bg-white hover:bg-ice-50 text-sky-700 border border-sky-300 transition-colors">
+              <span>🔗</span> <span>URL</span>
+            </button>
+          </div>
+        `;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // BỘ TỔNG HỢP NHẠC NỀN PIANO NHẸ NHÀNG (WEB AUDIO API)
+    // =========================================================================
+    let pianoCtx = null;
+    let pianoMasterGain = null;
+    let pianoPlaying = false;
+    let pianoSchedulerTimer = null;
+    let pianoNoteIndex = 0;
+
+    const pianoSequence = [
+      { freq: 174.61, dur: 2.2, isBass: true },
+      { freq: 261.63, dur: 1.4 },
+      { freq: 329.63, dur: 1.4 },
+      { freq: 440.00, dur: 1.8 },
+      { freq: 523.25, dur: 1.8 },
+      { freq: 440.00, dur: 1.4 },
+      { freq: 164.81, dur: 2.2, isBass: true },
+      { freq: 246.94, dur: 1.4 },
+      { freq: 392.00, dur: 1.8 },
+      { freq: 493.88, dur: 1.8 },
+      { freq: 587.33, dur: 2.0 },
+      { freq: 493.88, dur: 1.4 },
+      { freq: 146.83, dur: 2.2, isBass: true },
+      { freq: 220.00, dur: 1.4 },
+      { freq: 349.23, dur: 1.8 },
+      { freq: 440.00, dur: 1.8 },
+      { freq: 523.25, dur: 2.0 },
+      { freq: 392.00, dur: 1.4 },
+      { freq: 130.81, dur: 2.4, isBass: true },
+      { freq: 196.00, dur: 1.5 },
+      { freq: 329.63, dur: 1.8 },
+      { freq: 392.00, dur: 1.8 },
+      { freq: 493.88, dur: 2.2 },
+      { freq: 523.25, dur: 2.4 }
+    ];
+
+    function playSoftPianoNote(freq, duration, isBass) {
+      if (!pianoCtx || !pianoMasterGain || !pianoPlaying) return;
+      const now = pianoCtx.currentTime;
+
+      const oscMain = pianoCtx.createOscillator();
+      const oscHarmonic = pianoCtx.createOscillator();
+      const filter = pianoCtx.createBiquadFilter();
+      const noteGain = pianoCtx.createGain();
+
+      oscMain.type = 'sine';
+      oscHarmonic.type = 'triangle';
+
+      oscMain.frequency.setValueAtTime(freq, now);
+      oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(isBass ? 620 : 1250, now);
+      filter.frequency.exponentialRampToValueAtTime(320, now + duration);
+
+      const peak = isBass ? 0.24 : 0.16;
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(peak, now + 0.045);
+      noteGain.gain.exponentialRampToValueAtTime(peak * 0.42, now + 0.45);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+      const harmonicGain = pianoCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.055, now);
+      harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
+      oscMain.connect(filter);
+      oscHarmonic.connect(harmonicGain);
+      harmonicGain.connect(filter);
+      filter.connect(noteGain);
+      noteGain.connect(pianoMasterGain);
+
+      oscMain.start(now);
+      oscHarmonic.start(now);
+      oscMain.stop(now + duration + 0.65);
+      oscHarmonic.stop(now + duration + 0.65);
+    }
+
+    function updateMusicButtonUI() {
+      const ring = document.getElementById('music-ring');
+      const mutedBadge = document.getElementById('music-muted-badge');
+      if (pianoPlaying) {
+        if (ring) ring.classList.remove('hidden');
+        if (mutedBadge) mutedBadge.classList.add('hidden');
+      } else {
+        if (ring) ring.classList.add('hidden');
+        if (mutedBadge) mutedBadge.classList.remove('hidden');
+      }
+    }
+
+    function togglePianoMusic() {
+      if (!pianoPlaying) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!pianoCtx) {
+          pianoCtx = new AudioContextClass();
+          pianoMasterGain = pianoCtx.createGain();
+          pianoMasterGain.gain.setValueAtTime(0.55, pianoCtx.currentTime);
+          pianoMasterGain.connect(pianoCtx.destination);
+        }
+        if (pianoCtx.state === 'suspended') {
+          pianoCtx.resume();
+        }
+        pianoPlaying = true;
+        updateMusicButtonUI();
+
+        const triggerNext = () => {
+          if (!pianoPlaying) return;
+          const note = pianoSequence[pianoNoteIndex % pianoSequence.length];
+          playSoftPianoNote(note.freq, note.dur, note.isBass);
+          pianoNoteIndex++;
+        };
+        triggerNext();
+        pianoSchedulerTimer = setInterval(triggerNext, 680);
+        showToast('Đang phát nhạc nền Piano nhẹ nhàng 🎵');
+      } else {
+        pianoPlaying = false;
+        if (pianoSchedulerTimer) {
+          clearInterval(pianoSchedulerTimer);
+          pianoSchedulerTimer = null;
+        }
+        updateMusicButtonUI();
+        showToast('Đã tắt nhạc nền Piano');
+      }
+    }
+
+    // =========================================================================
+    // CHẾ ĐỘ SÁNG / TỐI (DARK MODE TOGGLE)
+    // =========================================================================
+    function applyDarkModeState(isDark) {
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('icon-theme-sun');
+      const moonIcon = document.getElementById('icon-theme-moon');
+
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyDarkModeState(isDark);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+      showToast(isDark ? 'Đã bật Chế độ Tối 🌙' : 'Đã bật Chế độ Sáng ☀️');
+    }
+
+    function initThemeFromStorage() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'dark') {
+          applyDarkModeState(true);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // KHUNG CHÈN ẢNH MINH CHỨNG TÁCH KHOẢNG CÁCH THOÁNG RỘNG
+    // =========================================================================
+    function renderImageSlot(slotId, captionTitle, hintText) {
+      const imgSrc = imageSlotsData[slotId] || '';
+      if (imgSrc) {
+        return `
+          <div class="my-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-white via-blush-50/40 to-ice-50/40 border-2 border-lavender-200 shadow-xs space-y-4" data-image-slot="${slotId}">
+            <div class="overflow-hidden rounded-2xl border border-lavender-200 bg-white flex justify-center p-2">
+              <img src="${imgSrc}" alt="${captionTitle}" class="max-h-[540px] w-auto object-contain rounded-xl" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+              <p class="text-xs sm:text-sm font-heading font-semibold text-slate-700 flex items-center gap-1.5">
+                <span>🖼️</span> <span>${captionTitle}</span>
+              </p>
+              <div class="flex items-center gap-1.5 no-print">
+                <button type="button" onclick="triggerSlotFileUpload('${slotId}')" class="px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-ice-100 hover:bg-ice-200 text-sky-700 border border-sky-300 transition-colors">
+                  Đổi ảnh từ máy
+                </button>
+                <button type="button" onclick="openImageUrlModal('${slotId}')" class="px-3 py-1.5 rounded-full text-xs font-heading font-semibold bg-lavender-100 hover:bg-lavender-200 text-lavender-700 border border-lavender-300 transition-colors">
+                  Đổi URL
+                </button>
+                <button type="button" onclick="removeSlotImage('${slotId}')" class="px-2.5 py-1.5 rounded-full text-xs font-heading font-semibold bg-blush-100 hover:bg-blush-200 text-rose-700 border border-rose-200 transition-colors" title="Xóa ảnh">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div
+          class="my-6 p-6 sm:p-8 rounded-3xl border-2 border-dashed border-lavender-300 bg-gradient-to-br from-blush-50/50 via-white to-ice-50/50 text-center space-y-3 transition-colors"
+          data-image-slot="${slotId}"
+          ondragover="event.preventDefault(); this.classList.add('dropzone-highlight')"
+          ondragleave="this.classList.remove('dropzone-highlight')"
+          ondrop="handleSlotDrop(event, '${slotId}')"
+        >
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-white border border-lavender-200 text-lavender-700 flex items-center justify-center shadow-xs text-lg">
+            🖼️
+          </div>
+          <div class="space-y-1 max-w-lg mx-auto">
+            <p class="font-heading font-bold text-xs sm:text-sm text-slate-800">${captionTitle}</p>
+            <p class="text-xs text-slate-500">${hintText}</p>
+          </div>
+          <div class="pt-1 flex flex-wrap items-center justify-center gap-2 no-print">
+            <button type="button" onclick="triggerSlotFileUpload('${slotId}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] hover:opacity-95 shadow-xs transition-all">
+              <span>📁</span> <span>Chọn ảnh từ máy / Kéo thả vào đây</span>
+            </button>
+            <button type="button" onclick="openImageUrlModal('${slotId}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-heading font-semibold bg-white hover:bg-ice-50 text-sky-700 border border-sky-300 transition-colors">
+              <span>🔗</span> <span>Dán URL ảnh</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DỮ LIỆU 6 BÀI THỰC HÀNH (BÀI 1 - BÀI 6)
+    // =========================================================================
+    const projectsData = [
+      {
+        id: 1,
+        badge: "Bài 1",
+        shortTitle: "Bài 1",
+        title: "Bài 1: Thao tác cơ bản với tệp tin và thư mục",
+        subtitle: "Thực hành trọn vẹn 11 bước quản trị tệp tin & thư mục trên Windows File Explorer",
+        icon: "folder-cog",
+        theme: "rose",
+        stepPrefix: "Bước",
+        tools: ["Windows File Explorer", "Phím tắt Windows", "Quy tắc đặt tên chuẩn"],
+        shortDesc: "Trình bày chi tiết từng bước đầy đủ 11 thao tác cơ bản với tệp tin và thư mục (tạo, đổi tên, sao chép, di chuyển, xóa, xóa vĩnh viễn & khôi phục).",
+        goal: "Nắm vững các thao tác cơ bản với tệp tin và thư mục trên Windows File Explorer (mở trình quản lý tệp, truy cập ổ đĩa dữ liệu, tạo thư mục, tạo tệp, đổi tên, sao chép, di chuyển, xóa tạm, xóa vĩnh viễn và khôi phục từ Thùng rác) kết hợp quy tắc đặt tên chuẩn không dấu của sinh viên.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-ice-50 via-white to-lavender-50 border border-sky-200 space-y-2.5">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-sky-700 flex items-center gap-2">
+              <span>🏷️</span> <span>Quy tắc đặt tên tệp & cấu trúc thư mục khoa học (Chuẩn hóa sinh viên)</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Áp dụng công thức đặt tên nhất quán: <code class="bg-white px-2 py-0.5 rounded border border-sky-300 font-mono text-sky-700">[MSSV]_[HoTenKhongDau]_[TenNoiDung]_[PhienBan].[dinh_dang]</code> (ví dụ: <code>26001845_HoHienMai_BTT1_v1.docx</code>, thư mục gốc <code>ThucHanh_HoHienMai</code> phân tách thư mục con <code>TaiLieu</code>).
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Lý do thiết kế:</strong> Viết liền hoặc dùng dấu gạch dưới <code>_</code> không dấu tiếng Việt giúp tránh hoàn toàn lỗi font khi đồng bộ đa nền tảng (Windows, Google Drive, phần mềm GIS), đồng thời giúp sắp xếp theo thứ tự bảng chữ cái và truy xuất phiên bản chính xác trong vài giây.
+            </p>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Bước 1: Mở File Explorer",
+            detail: "Nhấn tổ hợp phím <strong>Windows + E</strong> hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ (<strong>Taskbar</strong>) để mở trình quản lý tệp tin Windows File Explorer.",
+            slotId: "p1-step-1",
+            imageCaption: "Hình 1.1: Minh chứng mở Windows File Explorer (Windows + E)",
+            imageHint: "Chèn ảnh chụp màn hình cửa sổ File Explorer vừa mở"
+          },
+          {
+            stepTitle: "Bước 2: Truy cập ổ đĩa/thư mục",
+            detail: "Ở cột bên trái, nhấp vào <strong>This PC</strong>, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ <strong>D:</strong> hoặc <strong>E:</strong>) để lưu trữ dữ liệu thực hành an toàn.",
+            slotId: "p1-step-2",
+            imageCaption: "Hình 1.2: Minh chứng truy cập This PC và ổ đĩa dữ liệu (D: hoặc E:)",
+            imageHint: "Chèn ảnh chụp màn hình giao diện This PC hiển thị các ổ đĩa"
+          },
+          {
+            stepTitle: "Bước 3: Tạo thư mục mới",
+            detail: "Nhấp chuột phải vào một khoảng trống ➔ chọn <strong>New</strong> ➔ <strong>Folder</strong>. Đặt tên thư mục là <code>ThucHanh_HoHienMai</code> (theo mẫu <code>ThucHanh_hotensinhvien</code>). Nhấn <strong>Enter</strong>.",
+            slotId: "p1-step-3",
+            imageCaption: "Hình 1.3: Minh chứng tạo thư mục ThucHanh_HoHienMai",
+            imageHint: "Chèn ảnh chụp màn hình thư mục ThucHanh_HoHienMai vừa tạo"
+          },
+          {
+            stepTitle: "Bước 4: Vào thư mục vừa tạo",
+            detail: "Nhấp đúp chuột vào thư mục <code>ThucHanh_HoHienMai</code> để mở không gian làm việc bên trong thư mục vừa khởi tạo.",
+            slotId: "p1-step-4",
+            imageCaption: "Hình 1.4: Minh chứng truy cập vào bên trong thư mục ThucHanh_HoHienMai",
+            imageHint: "Chèn ảnh chụp thanh địa chỉ hiển thị đang ở trong ThucHanh_HoHienMai"
+          },
+          {
+            stepTitle: "Bước 5: Tạo tệp tin văn bản",
+            detail: "Nhấp chuột phải vào khoảng trống ➔ <strong>New</strong> ➔ <strong>Text Document</strong>. Đặt tên là <code>GhiChu.txt</code>. Nhấn <strong>Enter</strong>.",
+            slotId: "p1-step-5",
+            imageCaption: "Hình 1.5: Minh chứng tạo tệp tin văn bản GhiChu.txt",
+            imageHint: "Chèn ảnh chụp tệp GhiChu.txt vừa xuất hiện trong thư mục"
+          },
+          {
+            stepTitle: "Bước 6: Đổi tên tệp tin",
+            detail: "Nhấp chuột phải vào tệp <code>GhiChu.txt</code> ➔ chọn <strong>Rename</strong>. Đổi tên thành <code>GhiChuQuanTrong.txt</code>. Nhấn <strong>Enter</strong>.",
+            slotId: "p1-step-6",
+            imageCaption: "Hình 1.6: Minh chứng đổi tên tệp GhiChu.txt thành GhiChuQuanTrong.txt",
+            imageHint: "Chèn ảnh chụp tệp sau khi đổi tên thành GhiChuQuanTrong.txt"
+          },
+          {
+            stepTitle: "Bước 7: Tạo thư mục con",
+            detail: "Trong thư mục <code>ThucHanh_HoHienMai</code>, nhấp chuột phải ➔ <strong>New</strong> ➔ <strong>Folder</strong>. Đặt tên là <code>TaiLieu</code> để phân nhóm tài liệu bên trong.",
+            slotId: "p1-step-7",
+            imageCaption: "Hình 1.7: Minh chứng tạo thư mục con TaiLieu trong ThucHanh_HoHienMai",
+            imageHint: "Chèn ảnh chụp hiển thị đồng thời thư mục con TaiLieu và tệp GhiChuQuanTrong.txt"
+          },
+          {
+            stepTitle: "Bước 8: Sao chép tệp tin (Copy & Paste)",
+            detail: "Nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> ➔ chọn <strong>Copy</strong> (hoặc chọn tệp rồi nhấn <strong>Ctrl + C</strong>). Nhấp đúp vào thư mục <code>TaiLieu</code>, nhấp chuột phải vào khoảng trống bên trong ➔ chọn <strong>Paste</strong> (hoặc nhấn <strong>Ctrl + V</strong>).<br><em>Kết quả:</em> Có một bản sao của tệp trong thư mục <code>TaiLieu</code> trong khi tệp gốc vẫn giữ nguyên ở thư mục cha.",
+            slotId: "p1-step-8",
+            imageCaption: "Hình 1.8: Minh chứng sao chép tệp GhiChuQuanTrong.txt vào thư mục TaiLieu",
+            imageHint: "Chèn ảnh chụp bên trong thư mục TaiLieu có bản sao GhiChuQuanTrong.txt"
+          },
+          {
+            stepTitle: "Bước 9: Di chuyển tệp tin (Cut & Paste)",
+            detail: "Quay lại thư mục <code>ThucHanh_HoHienMai</code>, tạo một tệp mới tên là <code>DiChuyen.txt</code>. Nhấp chuột phải vào tệp <code>DiChuyen.txt</code> ➔ chọn <strong>Cut</strong> (hoặc chọn tệp rồi nhấn <strong>Ctrl + X</strong>). Nhấp đúp vào thư mục <code>TaiLieu</code>, nhấp chuột phải vào khoảng trống ➔ chọn <strong>Paste</strong> (hoặc nhấn <strong>Ctrl + V</strong>).<br><em>Kết quả:</em> Tệp gốc biến mất khỏi vị trí cũ và chỉ còn ở vị trí mới.",
+            slotId: "p1-step-9",
+            imageCaption: "Hình 1.9: Minh chứng di chuyển tệp DiChuyen.txt sang thư mục TaiLieu",
+            imageHint: "Chèn ảnh chụp thư mục TaiLieu sau khi di chuyển tệp DiChuyen.txt sang"
+          },
+          {
+            stepTitle: "Bước 10: Xóa tệp tin",
+            detail: "Trong thư mục <code>TaiLieu</code>, nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> ➔ chọn <strong>Delete</strong>. Tệp sẽ được chuyển vào Thùng rác (<strong>Recycle Bin</strong>).",
+            slotId: "p1-step-10",
+            imageCaption: "Hình 1.10: Minh chứng xóa tạm tệp GhiChuQuanTrong.txt vào Recycle Bin",
+            imageHint: "Chèn ảnh chụp thao tác Delete / tệp nằm trong Recycle Bin"
+          },
+          {
+            stepTitle: "Bước 11: Xóa vĩnh viễn (và Khôi phục từ Thùng rác – Tùy chọn)",
+            detail: "Chọn tệp <code>DiChuyen.txt</code>, nhấn giữ phím <strong>Shift</strong> và nhấn phím <strong>Delete</strong>. Một cảnh báo sẽ hiện ra; nếu đồng ý, tệp sẽ bị xóa vĩnh viễn mà không qua Thùng rác.<br><div class='mt-2.5 p-3 rounded-xl bg-lavender-50 border border-lavender-200 text-xs sm:text-sm'><strong>📌 Ghi chú thao tác tùy chọn – Khôi phục từ Thùng rác:</strong> Mở <strong>Recycle Bin</strong> trên màn hình nền (Desktop), nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> vừa xóa ở Bước 10 ➔ chọn <strong>Restore</strong> để tệp quay trở lại đúng vị trí ban đầu trong thư mục <code>TaiLieu</code>.</div>",
+            slotId: "p1-step-11",
+            imageCaption: "Hình 1.11: Minh chứng xóa vĩnh viễn (Shift + Delete) và khôi phục từ Recycle Bin",
+            imageHint: "Chèn ảnh chụp hộp thoại xác nhận xóa vĩnh viễn hoặc khôi phục trong Recycle Bin"
+          }
+        ],
+        summary: "Việc tổ chức cây thư mục bài bản, áp dụng quy tắc đặt tên tệp không dấu chuẩn xác và làm chủ các thao tác sao chép, di chuyển, khôi phục dữ liệu ngay từ đầu giúp loại bỏ tình trạng thất lạc tài liệu, tránh nhầm lẫn phiên bản và tiết kiệm đáng kể thời gian tìm kiếm trong suốt quá trình học tập đại học."
+      },
+      {
+        id: 2,
+        badge: "Bài 2",
+        shortTitle: "Bài 2",
+        title: "Bài 2: Tìm kiếm và đánh giá thông tin học thuật",
+        subtitle: "Chuyên đề nghiên cứu: Tác động của biến đổi khí hậu đến chất lượng không khí Hà Nội (2019–2026)",
+        icon: "search-check",
+        theme: "sky",
+        stepPrefix: "Phần",
+        tools: ["Google Scholar", "5 Toán tử nâng cao", "Bộ TN&MT / World Bank / DOI"],
+        shortDesc: "Trình bày từng phần thực hành tìm kiếm với 5 toán tử nâng cao, sàng lọc 10 tài liệu khoa học (DOI & báo cáo quốc tế) kèm minh chứng từng bước.",
+        goal: "Xác định câu hỏi nghiên cứu chuyên ngành Địa lý Tự nhiên (Tác động của biến đổi khí hậu đến chất lượng không khí Hà Nội giai đoạn 2019–2026), vận dụng thành thạo 5 toán tử tìm kiếm nâng cao trên các cơ sở dữ liệu uy tín và đánh giá độ tin cậy của 10 tài liệu khoa học.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-ice-50 via-white to-blush-50/70 border border-sky-200 space-y-3">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-sky-700 flex items-center gap-2">
+              <span>🧭</span> <span>Hai Câu Hỏi Nghiên Cứu Trọng Tâm Của Chuyên Đề</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-white border border-sky-200">
+                <strong class="text-sky-700 block mb-1">Câu hỏi nghiên cứu 1:</strong>
+                Yếu tố khí tượng nào (nhiệt độ, độ ẩm, tốc độ gió, hiện tượng nghịch nhiệt) chi phối mạnh nhất đến nồng độ bụi mịn PM2.5 tại đô thị Hà Nội?
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-rose-200">
+                <strong class="text-rose-700 block mb-1">Câu hỏi nghiên cứu 2:</strong>
+                Các hiện tượng thời tiết cực đoan và sự biến đổi chế độ mưa – gió làm gia tăng mức độ tích tụ ô nhiễm không khí như thế nào?
+              </div>
+            </div>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Phần 1: Tìm kiếm bài báo khoa học bình duyệt trên Google Scholar (Toán tử \"...\", AND, OR)",
+            detail: `
+              <div class="space-y-3">
+                <p>Sử dụng tổ hợp từ khóa tiếng Anh chuyên ngành kết hợp dấu ngoặc kép khóa cụm từ và toán tử logic trên <strong>Google Scholar</strong> & <strong>ResearchGate</strong> (giới hạn giai đoạn 2019–2026):</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1">
+                    <span class="font-mono font-bold text-sky-700">Truy vấn 1 • Khóa cụm từ "..."</span>
+                    <code class="block font-mono bg-white p-2 rounded-xl border border-sky-200 text-slate-800">"climate change" "air quality" "Hanoi"</code>
+                    <p class="text-xs text-slate-600">Loại bỏ kết quả rời rạc, tập trung vào công trình nghiên cứu trực tiếp tại Hà Nội.</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-lavender-50/70 border border-lavender-200 space-y-1">
+                    <span class="font-mono font-bold text-lavender-700">Truy vấn 2 • Logic AND / OR</span>
+                    <code class="block font-mono bg-white p-2 rounded-xl border border-lavender-200 text-slate-800">("PM2.5" OR "fine particulate matter") AND "thermal inversion" AND Hanoi</code>
+                    <p class="text-xs text-slate-600">Mở rộng từ đồng nghĩa bụi mịn PM2.5 nhưng ràng buộc chặt yếu tố nghịch nhiệt.</p>
+                  </div>
+                </div>
+              </div>
+            `,
+            slotId: "p2-step-1",
+            imageCaption: "Hình 2.1: Minh chứng tìm kiếm bài báo khoa học trên Google Scholar với tổ hợp toán tử",
+            imageHint: "Chèn ảnh chụp màn hình giao diện tìm kiếm Google Scholar hiển thị từ khóa và danh sách bài báo có DOI"
+          },
+          {
+            stepTitle: "Phần 2: Truy xuất báo cáo chính thống bằng toán tử site: và filetype:pdf",
+            detail: `
+              <div class="space-y-3">
+                <p>Lọc trực tiếp văn bản nguyên văn định dạng PDF từ cổng thông tin cơ quan nhà nước Việt Nam và các tổ chức quốc tế uy tín:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <div class="p-3.5 rounded-2xl bg-blush-50/70 border border-rose-200 space-y-1">
+                    <span class="font-mono font-bold text-rose-700">Truy vấn 3 • Giới hạn tên miền site:</span>
+                    <code class="block font-mono bg-white p-2 rounded-xl border border-rose-200 text-slate-800">site:gov.vn "hiện trạng môi trường" "không khí" Hà Nội</code>
+                    <p class="text-xs text-slate-600">Truy xuất báo cáo hiện trạng môi trường quốc gia chính thống từ Bộ TN&MT.</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1">
+                    <span class="font-mono font-bold text-sky-700">Truy vấn 4 • Lọc tệp filetype: & intitle:</span>
+                    <code class="block font-mono bg-white p-2 rounded-xl border border-sky-200 text-slate-800">filetype:pdf intitle:PM2.5 intitle:Hanoi "World Bank"</code>
+                    <p class="text-xs text-slate-600">Tải trực tiếp báo cáo chuyên đề chất lượng không khí Hà Nội của Ngân hàng Thế giới.</p>
+                  </div>
+                </div>
+              </div>
+            `,
+            slotId: "p2-step-2",
+            imageCaption: "Hình 2.2: Minh chứng lọc báo cáo chuyên ngành bằng toán tử site: và filetype:pdf",
+            imageHint: "Chèn ảnh chụp màn hình kết quả tìm kiếm báo cáo chính thống (Bộ TN&MT / World Bank)"
+          },
+          {
+            stepTitle: "Phần 3: Sàng lọc và hệ thống hóa 10 tài liệu khoa học (5 bài báo DOI & 5 báo cáo quốc tế)",
+            detail: `
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-ice-50/60 border border-sky-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-heading font-bold text-sky-700">Nhóm A • 5 Bài báo bình duyệt (DOI)</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-sky-700 border border-sky-200">Tin cậy: Rất cao</span>
+                  </div>
+                  <ol class="space-y-1.5 text-slate-700">
+                    <li><strong>1. Nguyen, T. C. et al. (2021):</strong> <em>Assessment of meteorological impacts on PM2.5 concentrations in Hanoi.</em></li>
+                    <li><strong>2. Ho, Q. B. et al. (2025):</strong> <em>Climate change scenarios and urban air quality modeling in Northern Vietnam.</em></li>
+                    <li><strong>3. Ly, B. T. et al. (2021):</strong> <em>Characteristics of PM2.5 and meteorological relationships in Hanoi, Vietnam.</em></li>
+                    <li><strong>4. Ha, N. N. et al. (2024):</strong> <em>Seasonal variation of fine particulate matter under extreme weather events in Hanoi.</em></li>
+                    <li><strong>5. Trinh, T. T. et al. (2019):</strong> <em>Temperature inversion and air pollution episodes in Hanoi metropolitan area.</em></li>
+                  </ol>
+                </div>
+                <div class="p-4 rounded-2xl bg-lavender-50/60 border border-lavender-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-heading font-bold text-lavender-700">Nhóm B • 5 Báo cáo Quốc gia & Quốc tế</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-lavender-700 border border-lavender-200">Tin cậy: Cao</span>
+                  </div>
+                  <ol class="space-y-1.5 text-slate-700">
+                    <li><strong>6. Amann, M. et al. (2019):</strong> <em>Future air quality in Ha Noi and northern Vietnam (IIASA & VAST).</em></li>
+                    <li><strong>7. Bộ TN&MT (2022):</strong> <em>Báo cáo Hiện trạng Môi trường Quốc gia chuyên đề Môi trường không khí.</em></li>
+                    <li><strong>8. World Bank (2023):</strong> <em>Air Quality Management in Vietnam: Climate Co-benefits and Policy Pathways.</em></li>
+                    <li><strong>9. UNIDO (2021):</strong> <em>Industrial Emissions, Climate Resilience and Urban Air Pollution in Hanoi.</em></li>
+                    <li><strong>10. ICLEI (2022):</strong> <em>Hanoi Climate Action Plan & Urban Air Quality Co-management.</em></li>
+                  </ol>
+                </div>
+              </div>
+            `,
+            slotId: "p2-step-3",
+            imageCaption: "Hình 2.3: Minh chứng lưu trữ & phân loại danh mục 10 tài liệu khoa học đã sàng lọc",
+            imageHint: "Chèn ảnh chụp thư mục lưu PDF tài liệu hoặc bảng trích dẫn tài liệu tham khảo"
+          },
+          {
+            stepTitle: "Phần 4: Đánh giá độ tin cậy nguồn tin (Ưu điểm, Hạn chế & Kiểm chứng DOI)",
+            detail: `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-white border border-sky-200 space-y-1">
+                  <p class="font-heading font-bold text-sky-700">Nhóm bài báo khoa học có mã DOI (Nhóm A)</p>
+                  <p class="text-slate-600"><strong>Ưu điểm:</strong> Đã qua quy trình phản biện kín quốc tế, sử dụng số liệu quan trắc thực nghiệm và mô hình hóa khí tượng – hóa học (WRF-CMAQ) định lượng chính xác.<br><strong>Hạn chế:</strong> Thuật ngữ tiếng Anh chuyên sâu và một số bài giới hạn quyền truy cập toàn văn.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-1">
+                  <p class="font-heading font-bold text-rose-700">Nhóm báo cáo cơ quan & tổ chức quốc tế (Nhóm B)</p>
+                  <p class="text-slate-600"><strong>Ưu điểm:</strong> Nguồn số liệu vĩ mô chính thống từ Bộ TN&MT và World Bank, gắn liền với quy hoạch và chính sách quản lý chất lượng không khí tại Hà Nội.<br><strong>Hạn chế:</strong> Chu kỳ công bố theo giai đoạn nhiều năm nên độ cập nhật diễn biến theo từng mùa chậm hơn bài báo khoa học.</p>
+                </div>
+              </div>
+            `,
+            slotId: "p2-step-4",
+            imageCaption: "Hình 2.4: Minh chứng kiểm tra chỉ số DOI / uy tín tạp chí & báo cáo gốc",
+            imageHint: "Chèn ảnh chụp trang chi tiết bài báo hiển thị mã DOI hoặc trang bìa báo cáo chính thống"
+          }
+        ],
+        summary: "Biến đổi khí hậu làm suy giảm tốc độ gió và gia tăng tần suất hiện tượng nghịch nhiệt mùa đông tại Hà Nội, tạo lớp “nắp đậy” khí quyển khiến bụi mịn PM2.5 tích tụ nghiêm trọng. Việc làm chủ bộ 5 toán tử tìm kiếm nâng cao và kiểm chứng độ tin cậy qua mã DOI giúp sinh viên Địa lý Tự nhiên khai thác nguồn tri thức khoa học chuẩn xác."
+      },
+      {
+        id: 3,
+        badge: "Bài 3",
+        shortTitle: "Bài 3",
+        title: "Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập",
+        subtitle: "Thực hành Prompt Engineering trên Google Gemini với 9 câu lệnh qua 3 cấp độ nâng cấp",
+        icon: "sparkles",
+        theme: "lavender",
+        stepPrefix: "Phần",
+        tools: ["Google Gemini", "9 Prompt / 3 cấp độ", "Công thức 4 thành phần"],
+        shortDesc: "Trình bày từng phần thực hành với 9 câu lệnh (Cơ bản → Cải tiến → Nâng cao) cho 3 tác vụ học tập và phân tích cơ chế hoạt động của AI kèm ảnh minh chứng.",
+        goal: "Nắm vững cấu trúc thiết kế câu lệnh tối ưu 4 thành phần, thực hành nâng cấp 9 câu lệnh qua 3 cấp độ (Cơ bản → Cải tiến → Nâng cao) trên Google Gemini cho 3 tác vụ học tập thực tế và hiểu rõ cơ chế phản hồi của mô hình ngôn ngữ lớn.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-lavender-50 via-white to-blush-50 border border-lavender-300 text-center space-y-1.5">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Công thức thiết kế câu lệnh tối ưu 4 thành phần</p>
+            <p class="font-heading font-bold text-sm sm:text-base text-rose-700">
+              Prompt Hiệu Quả = Vai trò & Bối cảnh (Context) + Nhiệm vụ (Task) + Định dạng (Format) + Giới hạn (Constraints)
+            </p>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Phần 1: Tác vụ 1 – Tóm tắt tài liệu học thuật (Chủ đề: Biến đổi khí hậu – UN Việt Nam)",
+            detail: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <p class="text-slate-600"><strong>Bối cảnh:</strong> Tóm tắt bài viết của Liên Hợp Quốc (UN Việt Nam) về biến đổi khí hậu phục vụ học tập cho sinh viên năm nhất ngành Địa lý Tự nhiên.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-slate-200 text-slate-700">Cấp độ 1 • Cơ bản</span>
+                    <p class="text-slate-600">“Hãy tóm tắt bài viết này về biến đổi khí hậu cho tôi.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-ice-200 text-sky-700">Cấp độ 2 • Cải tiến</span>
+                    <p class="text-slate-700">“Hãy tóm tắt bài viết của Liên Hợp Quốc (UN Việt Nam) về biến đổi khí hậu thành 5 ý chính ngắn gọn, nêu rõ nguyên nhân và hậu quả.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-lavender-50/90 border-2 border-lavender-300 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-lavender-200 text-lavender-700">Cấp độ 3 • Nâng cao</span>
+                    <p class="text-slate-800">“Đóng vai giảng viên ngành Địa lý Tự nhiên, hãy tóm tắt bài viết của UN Việt Nam về biến đổi khí hậu cho sinh viên năm nhất. Trình bày dưới dạng 3 mục: (1) Khái niệm & Nguyên nhân chính, (2) Tác động nổi bật, (3) Giải pháp ứng phó, mỗi mục tối đa 3 gạch đầu dòng súc tích, giữ nguyên thuật ngữ khoa học cốt lõi.”</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-blush-50/70 border border-rose-200 text-slate-700">
+                  <strong class="text-rose-700">✨ Hiệu quả nâng cấp:</strong> Chuyển từ đoạn văn chung chung thành dàn ý 3 phần chuẩn học thuật, giữ đúng thuật ngữ chuyên ngành Địa lý Tự nhiên.
+                </div>
+              </div>
+            `,
+            slotId: "p3-step-1",
+            imageCaption: "Hình 3.1: Minh chứng kết quả Tác vụ 1 (Tóm tắt tài liệu Biến đổi khí hậu) trên Google Gemini",
+            imageHint: "Chèn ảnh chụp màn hình cuộc hội thoại Google Gemini thực hiện Tác vụ 1"
+          },
+          {
+            stepTitle: "Phần 2: Tác vụ 2 – Giải thích khái niệm phức tạp (Chủ đề: Khí nhà kính – GHG cho học sinh lớp 8)",
+            detail: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <p class="text-slate-600"><strong>Bối cảnh:</strong> Chuyển hóa khái niệm khoa học trừu tượng thành nội dung dễ hiểu, gần gũi với học sinh trung học cơ sở.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-slate-200 text-slate-700">Cấp độ 1 • Cơ bản</span>
+                    <p class="text-slate-600">“Khí nhà kính (GHG) là gì? Giải thích khái niệm này.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-ice-200 text-sky-700">Cấp độ 2 • Cải tiến</span>
+                    <p class="text-slate-700">“Giải thích khái niệm khí nhà kính (Greenhouse Gas - GHG) một cách dễ hiểu cho học sinh lớp 8, kèm theo ví dụ thực tế trong đời sống.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-lavender-50/90 border-2 border-lavender-300 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-lavender-200 text-lavender-700">Cấp độ 3 • Nâng cao</span>
+                    <p class="text-slate-800">“Đóng vai giáo viên Khoa học Tự nhiên thân thiện, hãy giải thích khái niệm Khí nhà kính (GHG) cho học sinh lớp 8 trong khoảng 200 từ. Sử dụng phép so sánh ẩn dụ gần gũi (như chiếc chăn giữ nhiệt của Trái Đất), liệt kê 3 loại khí tiêu biểu (CO2, CH4, N2O) và kết thúc bằng 1 hành động nhỏ học sinh có thể làm ngay.”</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-blush-50/70 border border-rose-200 text-slate-700">
+                  <strong class="text-rose-700">✨ Hiệu quả nâng cấp:</strong> Sử dụng hình ảnh ẩn dụ sư phạm trực quan, kiểm soát chặt dung lượng 200 từ và gắn hành động thực tiễn phù hợp lứa tuổi lớp 8.
+                </div>
+              </div>
+            `,
+            slotId: "p3-step-2",
+            imageCaption: "Hình 3.2: Minh chứng kết quả Tác vụ 2 (Giải thích Khí nhà kính bằng ẩn dụ) trên Google Gemini",
+            imageHint: "Chèn ảnh chụp màn hình cuộc hội thoại Google Gemini thực hiện Tác vụ 2"
+          },
+          {
+            stepTitle: "Phần 3: Tác vụ 3 – Tạo bộ câu hỏi ôn tập (Chủ đề: Air Pollution tiếng Anh trình độ A2–B1)",
+            detail: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <p class="text-slate-600"><strong>Bối cảnh:</strong> Đóng vai giáo viên tiếng Anh THCS thiết kế phiếu ôn tập từ vựng & đọc hiểu chủ đề môi trường không khí.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-slate-200 text-slate-700">Cấp độ 1 • Cơ bản</span>
+                    <p class="text-slate-600">“Tạo cho tôi một số câu hỏi ôn tập về chủ đề Air Pollution.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-ice-200 text-sky-700">Cấp độ 2 • Cải tiến</span>
+                    <p class="text-slate-700">“Tạo 5 câu hỏi ôn tập tiếng Anh về chủ đề Air Pollution gồm câu hỏi trắc nghiệm và tự luận ngắn, có kèm đáp án.”</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-lavender-50/90 border-2 border-lavender-300 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[11px] bg-lavender-200 text-lavender-700">Cấp độ 3 • Nâng cao</span>
+                    <p class="text-slate-800">“Đóng vai giáo viên tiếng Anh cấp 2 (THCS), hãy thiết kế bộ đề ôn tập chủ đề ‘Air Pollution’ trình độ A2–B1 gồm: 3 câu trắc nghiệm 4 lựa chọn (kiểm tra từ vựng & đọc hiểu, có đáp án và giải thích ngắn gọn lý do đúng/sai) và 2 câu tự luận ngắn mang tính phản biện kèm gợi ý trả lời mẫu.”</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-blush-50/70 border border-rose-200 text-slate-700">
+                  <strong class="text-rose-700">✨ Hiệu quả nâng cấp:</strong> Sinh ra bộ đề kiểm tra hoàn chỉnh có phân tầng nhận thức (trắc nghiệm + tự luận phản biện) kèm giải thích đáp án dùng ngay cho tự học.
+                </div>
+              </div>
+            `,
+            slotId: "p3-step-3",
+            imageCaption: "Hình 3.3: Minh chứng kết quả Tác vụ 3 (Tạo bộ đề ôn tập Air Pollution) trên Google Gemini",
+            imageHint: "Chèn ảnh chụp màn hình cuộc hội thoại Google Gemini thực hiện Tác vụ 3"
+          },
+          {
+            stepTitle: "Phần 4: Phân tích cơ chế phản hồi của AI & 4 Nguyên tắc thiết kế Prompt tối ưu",
+            detail: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <p class="text-slate-700 leading-relaxed bg-ice-50/70 p-3.5 rounded-2xl border border-sky-200">
+                  <strong>Giải thích cơ chế hoạt động:</strong> Google Gemini phản hồi bằng cách dự đoán chuỗi từ (token) dựa trên phân phối xác suất ngữ cảnh. Ở <em>Prompt Cơ bản</em>, không gian xác suất quá rộng khiến câu trả lời dàn trải. Khi bổ sung vai trò, đối tượng và định dạng ở <em>Prompt Nâng cao</em>, cơ chế chú ý (<strong>Self-Attention</strong>) được neo chặt vào vùng tri thức chuyên ngành tương ứng, loại bỏ thông tin nhiễu.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3 rounded-2xl bg-white border border-sky-200"><strong>1. Giao vai & xác định đối tượng:</strong> Chỉ rõ vai trò chuyên gia và trình độ người học giúp AI chọn đúng văn phong.</div>
+                  <div class="p-3 rounded-2xl bg-white border border-rose-200"><strong>2. Khóa định dạng đầu ra:</strong> Quy định rõ số mục, bảng biểu, số lượng câu hỏi và yêu cầu giải thích đáp án.</div>
+                  <div class="p-3 rounded-2xl bg-white border border-lavender-200"><strong>3. Cung cấp ẩn dụ & ví dụ mẫu:</strong> Định hướng cách diễn đạt trực quan đối với các khái niệm trừu tượng.</div>
+                  <div class="p-3 rounded-2xl bg-white border border-sky-200"><strong>4. Thiết lập giới hạn chặt chẽ:</strong> Giới hạn số từ và phạm vi kiến thức để câu trả lời cô đọng, không lan man.</div>
+                </div>
+              </div>
+            `,
+            slotId: "p3-step-4",
+            imageCaption: "Hình 3.4: Minh chứng đối chiếu chất lượng đầu ra giữa Prompt Cơ bản và Prompt Nâng cao",
+            imageHint: "Chèn ảnh chụp so sánh sự khác biệt rõ rệt của phản hồi AI trước và sau khi tối ưu Prompt"
+          }
+        ],
+        summary: "Kỹ năng viết Prompt có cấu trúc biến công cụ AI từ một hộp thoại hỏi – đáp thông thường thành trợ lý học tập cá nhân hóa đắc lực, giúp tiết kiệm thời gian tổng hợp tài liệu, luyện ngoại ngữ và hệ thống hóa kiến thức chuyên ngành Địa lý Tự nhiên."
+      },
+      {
+        id: 4,
+        badge: "Bài 4",
+        shortTitle: "Bài 4",
+        title: "Bài 4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+        subtitle: "Dự án thực hành 01 tuần: Chiến dịch Truyền thông nâng cao nhận thức An toàn Thông tin số cho sinh viên",
+        icon: "kanban",
+        theme: "rose",
+        stepPrefix: "Phần",
+        tools: ["Trello", "Google Docs", "Google Drive", "Messenger"],
+        shortDesc: "Trình bày từng phần vận hành hệ sinh thái 4 công cụ hợp tác trực tuyến (Trello, Google Docs, Google Drive, Messenger) kèm minh chứng thực tế.",
+        goal: "Điều phối và hoàn thành 100% đúng hạn dự án nhóm trong 01 tuần (Chiến dịch Truyền thông nâng cao nhận thức An toàn Thông tin số cho sinh viên) bằng cách tích hợp đồng bộ 04 công cụ hợp tác trực tuyến và áp dụng các tính năng quản trị nâng cao.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blush-50 via-white to-ice-50 border border-rose-200 space-y-3">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-rose-700 flex items-center gap-2">
+              <span>📊</span> <span>Chỉ Số Định Lượng Hiệu Quả Dự Án Nhóm (KPI Sau 01 Tuần Triển Khai)</span>
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+              <div class="p-3 rounded-2xl bg-white border border-sky-200">
+                <p class="font-mono font-bold text-lg text-sky-700">133%</p>
+                <p class="text-[11px] text-slate-600 mt-0.5">04 công cụ tích hợp</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-lavender-200">
+                <p class="font-mono font-bold text-lg text-lavender-700">05 lần</p>
+                <p class="text-[11px] text-slate-600 mt-0.5">Cập nhật Trello / tuần</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-rose-200">
+                <p class="font-mono font-bold text-lg text-rose-700">12 lượt</p>
+                <p class="text-[11px] text-slate-600 mt-0.5">Góp ý trên Google Docs</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-sky-200">
+                <p class="font-mono font-bold text-lg text-sky-700">20/20</p>
+                <p class="text-[11px] text-slate-600 mt-0.5">Tệp chuẩn hóa tên 100%</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-rose-200 col-span-2 sm:col-span-1">
+                <p class="font-mono font-bold text-lg text-rose-700">12/12</p>
+                <p class="text-[11px] text-slate-600 mt-0.5">Tasks hoàn thành đúng hạn</p>
+              </div>
+            </div>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Phần 1: Quản lý tiến độ dự án theo mô hình Kanban trên Trello",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                Thiết lập bảng <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-sky-700">NMCNS_Chien dich An toan Thong tin So</code> gồm <strong>4 cột trạng thái (Cần làm – Đang làm – Chờ duyệt – Hoàn thành)</strong> với 7 thẻ công việc chính. Tối ưu các tính năng nâng cao: tạo <strong>Checklist</strong> chia nhỏ đầu việc, gắn nhãn màu phân loại mức độ ưu tiên, gán thành viên phụ trách trực tiếp và cài đặt hạn chót (<strong>Due Date</strong>) tự động nhắc việc.
+              </p>
+            `,
+            slotId: "p4-step-1",
+            imageCaption: "Hình 4.1: Minh chứng Bảng quản lý tiến độ Trello (4 cột Kanban, nhãn ưu tiên & Checklist)",
+            imageHint: "Chèn ảnh chụp màn hình bảng Trello NMCNS_Chien dich An toan Thong tin So"
+          },
+          {
+            stepTitle: "Phần 2: Soạn thảo và phản biện văn bản cộng tác trên Google Docs",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                Trực tiếp biên soạn <em>Bộ quy tắc phòng tránh lừa đảo trực tuyến</em> và <em>Kịch bản truyền thông đa kênh</em> cùng thành viên nhóm. Vận dụng thành thạo chế độ <strong>Đề xuất chỉnh sửa (Suggesting)</strong> để góp ý minh bạch không làm mất nội dung gốc, gắn thẻ <code>@mention</code> giao việc trong khung bình luận và đặt tên các mốc <strong>Lịch sử phiên bản (Version History)</strong> vào cuối mỗi ngày làm việc.
+              </p>
+            `,
+            slotId: "p4-step-2",
+            imageCaption: "Hình 4.2: Minh chứng soạn thảo cộng tác trên Google Docs (chế độ Suggesting & @mention)",
+            imageHint: "Chèn ảnh chụp màn hình Google Docs hiển thị đề xuất chỉnh sửa hoặc bình luận gắn thẻ thành viên"
+          },
+          {
+            stepTitle: "Phần 3: Tổ chức cây thư mục, chuẩn hóa tên tệp & phân quyền trên Google Drive",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                Tổ chức cây thư mục phân tầng <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-rose-700">NMCNS_AnToanSo</code> chia tách rõ các thư mục con (<em>01_KeHoach, 02_NoiDung, 03_ThietKe, 04_BaoCao</em>). Chuẩn hóa <strong>20/20 tệp tin</strong> theo quy tắc không dấu kèm ngày tháng và thiết lập quyền truy cập kế thừa từ thư mục gốc (<strong>Editor</strong> cho thành viên nhóm, <strong>Viewer</strong> cho giảng viên).
+              </p>
+            `,
+            slotId: "p4-step-3",
+            imageCaption: "Hình 4.3: Minh chứng cấu trúc thư mục Google Drive chuẩn hóa tên tệp và phân quyền chia sẻ",
+            imageHint: "Chèn ảnh chụp màn hình thư mục Google Drive hiển thị danh sách tệp đã chuẩn hóa"
+          },
+          {
+            stepTitle: "Phần 4: Điều phối trao đổi nhanh trên Messenger & Giải pháp khắc phục thách thức nhóm",
+            detail: `
+              <div class="space-y-3 text-xs sm:text-sm">
+                <p class="text-slate-700">Duy trì cập nhật tiến độ ngắn gọn cuối mỗi ngày trên nhóm chat <strong>Messenger</strong>, ghim các mốc thời gian quan trọng và gắn trực tiếp liên kết thẻ Trello khi trao đổi.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-blush-50/70 border border-rose-200">
+                    <strong class="text-rose-700 block mb-1">1. Lệch tin Messenger – Trello</strong>
+                    <span class="text-slate-600">Quy định mọi thay đổi chỉ có hiệu lực khi cập nhật lên thẻ Trello và đính kèm link thẻ khi chat.</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200">
+                    <strong class="text-sky-700 block mb-1">2. Xung đột sửa bài trên Docs</strong>
+                    <span class="text-slate-600">Phân chia rõ đề mục theo tên người phụ trách và bắt buộc dùng Suggesting khi góp ý chéo.</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-lavender-50/70 border border-lavender-200">
+                    <strong class="text-lavender-700 block mb-1">3. Lỗi phân quyền Google Drive</strong>
+                    <span class="text-slate-600">Cấu hình quyền kế thừa từ thư mục gốc ngay từ đầu để tránh khóa quyền xem tệp con.</span>
+                  </div>
+                </div>
+              </div>
+            `,
+            slotId: "p4-step-4",
+            imageCaption: "Hình 4.4: Minh chứng trao đổi điều phối công việc nhóm và cập nhật tiến độ trên Messenger",
+            imageHint: "Chèn ảnh chụp màn hình nhóm trao đổi Messenger cập nhật tiến độ / gắn link Trello"
+          }
+        ],
+        summary: "Sự phối hợp nhịp nhàng giữa công cụ quản lý tiến độ (Trello), không gian đồng soạn thảo (Google Docs), kho lưu trữ chuẩn hóa (Google Drive) và kênh trao đổi nhanh (Messenger) giúp nâng cao tính minh bạch, trách nhiệm cá nhân và hiệu suất làm việc nhóm."
+      },
+      {
+        id: 5,
+        badge: "Bài 5",
+        shortTitle: "Bài 5",
+        title: "Bài 5: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+        subtitle: "Sản phẩm truyền thông số: Thiết kế Infographic “5 Thói Quen Giúp Giảm Rác Thải Nhựa”",
+        icon: "palette",
+        theme: "sky",
+        stepPrefix: "Phần",
+        tools: ["Gemini / ChatGPT", "DALL·E / Canva AI Image", "Canva AI"],
+        shortDesc: "Trình bày từng bước quy trình đồng sáng tạo giữa người và 3 công cụ AI tạo sinh để hoàn thiện ấn phẩm Infographic “5 Thói Quen Giúp Giảm Rác Thải Nhựa”.",
+        goal: "Vận dụng phối hợp 03 công cụ AI tạo sinh (AI tạo văn bản, AI tạo hình ảnh minh họa, AI gợi ý bố cục thiết kế) kết hợp biên tập thủ công để sản xuất ấn phẩm truyền thông số Infographic “5 Thói Quen Giúp Giảm Rác Thải Nhựa” chuẩn thẩm mỹ và chính xác thông tin.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-ice-50 via-white to-blush-50 border border-sky-200 space-y-3">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-sky-700 flex items-center gap-2">
+              <span>🌱</span> <span>5 Thông Điệp Truyền Thông Xanh Cốt Lõi Của Infographic</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs text-slate-700">
+              <div class="p-3 rounded-2xl bg-white border border-rose-200"><strong class="text-rose-700 block mb-0.5">Thói quen 1</strong>Mang bình nước cá nhân mỗi ngày</div>
+              <div class="p-3 rounded-2xl bg-white border border-sky-200"><strong class="text-sky-700 block mb-0.5">Thói quen 2</strong>Từ chối đồ nhựa dùng một lần</div>
+              <div class="p-3 rounded-2xl bg-white border border-lavender-200"><strong class="text-lavender-700 block mb-0.5">Thói quen 3</strong>Mang túi vải gấp gọn khi mua sắm</div>
+              <div class="p-3 rounded-2xl bg-white border border-sky-200"><strong class="text-sky-700 block mb-0.5">Thói quen 4</strong>Phân loại & tái sử dụng rác nhựa</div>
+              <div class="p-3 rounded-2xl bg-white border border-rose-200"><strong class="text-rose-700 block mb-0.5">Thói quen 5</strong>Lan tỏa thử thách sống xanh</div>
+            </div>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Phần 1: Lên ý tưởng & Biên tập nội dung văn bản với Gemini / ChatGPT",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                <strong>AI hỗ trợ:</strong> Sử dụng Google Gemini và ChatGPT để đề xuất dàn ý 5 thói quen giảm rác thải nhựa thiết thực nhất với sinh viên kèm số liệu tác động môi trường.<br>
+                <strong>Tinh chỉnh thủ công:</strong> Biên tập và rút gọn toàn bộ câu chữ xuống dưới <strong>20 từ/thẻ</strong> để phù hợp thị giác Infographic, kiểm chứng lại số liệu rác thải nhựa và loại bỏ các ý trùng lặp.
+              </p>
+            `,
+            slotId: "p5-step-1",
+            imageCaption: "Hình 5.1: Minh chứng dùng Gemini / ChatGPT lên dàn ý và rút gọn nội dung Infographic",
+            imageHint: "Chèn ảnh chụp màn hình câu lệnh và nội dung văn bản gợi ý từ Gemini / ChatGPT"
+          },
+          {
+            stepTitle: "Phần 2: Tạo bộ biểu tượng minh họa bằng DALL·E / Canva AI Image",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                <strong>AI hỗ trợ:</strong> Nhập câu lệnh mô tả phong cách minh họa phẳng (<em>flat vector illustration, pastel green & blue palette, clean white background</em>) trên DALL·E và Canva AI Image để tạo bộ biểu tượng bình nước cá nhân, túi vải, thùng phân loại rác.<br>
+                <strong>Tinh chỉnh thủ công:</strong> Chọn lọc các hình ảnh đồng nhất nét vẽ, tách nền trong suốt và loại bỏ các chi tiết thừa do AI tạo lỗi.
+              </p>
+            `,
+            slotId: "p5-step-2",
+            imageCaption: "Hình 5.2: Minh chứng quá trình tạo hình minh họa bằng DALL·E / Canva AI Image",
+            imageHint: "Chèn ảnh chụp giao diện tạo hình minh họa AI với các icon biểu tượng"
+          },
+          {
+            stepTitle: "Phần 3: Dàn trang bố cục & Tinh chỉnh font Việt hóa trên Canva AI",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                <strong>AI hỗ trợ:</strong> Tận dụng công cụ gợi ý khung lưới dọc (Infographic layout) và bảng phối màu tự nhiên của Canva AI để sắp xếp thứ tự 5 khối thông tin từ trên xuống dưới.<br>
+                <strong>Tinh chỉnh thủ công:</strong> Thay thế toàn bộ font chữ mặc định sang bộ font Việt hóa chuẩn dấu tiếng Việt (Be Vietnam Pro / Montserrat), căn đều khoảng trắng và tạo điểm nhấn thị giác cho tiêu đề chính.
+              </p>
+            `,
+            slotId: "p5-step-3",
+            imageCaption: "Hình 5.3: Minh chứng giao diện dàn trang bố cục và chỉnh sửa font Việt hóa trên Canva",
+            imageHint: "Chèn ảnh chụp màn hình không gian làm việc Canva trong lúc căn chỉnh bố cục"
+          },
+          {
+            stepTitle: "Phần 4: Xuất bản sản phẩm Infographic hoàn chỉnh & Đánh giá quy trình đồng sáng tạo",
+            detail: `
+              <p class="text-slate-700 leading-relaxed">
+                <strong>Kết quả đạt được:</strong> Xuất bản ấn phẩm Infographic độ phân giải cao <em>“5 Thói Quen Giúp Giảm Rác Thải Nhựa”</em>. Việc kết hợp 3 công cụ AI giúp rút ngắn khoảng <strong>60% thời gian lên ý tưởng và phác thảo trực quan</strong>, trong khi bước biên tập thủ công của con người đảm bảo trọn vẹn tính chính xác thông tin và thẩm mỹ Việt hóa.
+              </p>
+            `,
+            slotId: "p5-step-4",
+            imageCaption: "Hình 5.4: Sản phẩm Infographic hoàn chỉnh “5 Thói Quen Giúp Giảm Rác Thải Nhựa”",
+            imageHint: "Chèn file ảnh xuất ra từ Canva (PNG/JPG) của ấn phẩm Infographic hoàn chỉnh tại đây"
+          }
+        ],
+        summary: "AI tạo sinh là công cụ khuếch đại sức sáng tạo mạnh mẽ trong truyền thông số, nhưng tư duy thẩm mỹ, khả năng kiểm chứng thông tin và sự tinh chỉnh tỉ mỉ của con người vẫn giữ vai trò quyết định chất lượng sản phẩm cuối cùng."
+      },
+      {
+        id: 6,
+        badge: "Bài 6",
+        shortTitle: "Bài 6",
+        title: "Bài 6: Sử dụng AI có trách nhiệm trong học thuật",
+        subtitle: "Tư duy phản biện, nhận diện rủi ro đạo đức AI & Bộ 6 Nguyên tắc Liêm chính Học thuật Cá nhân",
+        icon: "shield-check",
+        theme: "lavender",
+        stepPrefix: "Phần",
+        tools: ["Chính sách AI ĐHQGHN", "Tư duy phản biện", "6 Nguyên tắc Liêm chính"],
+        shortDesc: "Trình bày từng phần thực hành nhận diện rủi ro đạo đức AI, kiểm chứng chéo thông tin, Bộ 6 Nguyên tắc Liêm chính Cá nhân và mẫu tuyên bố minh bạch.",
+        goal: "Nhận diện đúng các thách thức đạo đức và rủi ro học thuật khi sử dụng AI tạo sinh, thực hành kỹ năng kiểm chứng chéo nguồn tin theo định hướng của ĐHQGHN – UNESCO – WEF và xác lập Bộ 6 Nguyên tắc Liêm chính Học thuật Cá nhân.",
+        frameworkHtml: `
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blush-50/80 via-white to-lavender-50 border border-rose-200 space-y-2">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-rose-700 flex items-center gap-2">
+              <span>🏛️</span> <span>Bối Cảnh & Liên Kết Chính Sách (ĐHQGHN – UNESCO – WEF)</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Bám sát định hướng quản trị công nghệ số của <strong>Đại học Quốc gia Hà Nội (ĐHQGHN)</strong>, khung đạo đức AI của <strong>UNESCO</strong> và báo cáo kỹ năng tương lai của <strong>Diễn đàn Kinh tế Thế giới (WEF)</strong>, sinh viên được khuyến khích khai thác AI như một trợ lý gợi mở và tra cứu, nhưng <strong>tuyệt đối không để AI làm thay tư duy phản biện hay sao chép nguyên văn vào bài nộp</strong> mà thiếu trích dẫn minh bạch.
+            </p>
+          </div>
+        `,
+        steps: [
+          {
+            stepTitle: "Phần 1: Phân tích 04 thách thức đạo đức AI & Giải pháp tư duy phản biện",
+            detail: `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-white border border-sky-200 space-y-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-ice-100 text-sky-700">Thách thức 1 • Hallucination</span>
+                  <p class="font-heading font-bold text-slate-800 pt-1">Ảo giác thông tin & Trích dẫn giả</p>
+                  <p class="text-slate-600"><strong>Giải pháp:</strong> Tra cứu chéo 100% số liệu và tên công trình qua Google Scholar, Crossref (DOI) và cổng dữ liệu Bộ TN&MT.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blush-100 text-rose-700">Thách thức 2 • Academic Integrity</span>
+                  <p class="font-heading font-bold text-slate-800 pt-1">Đạo văn & Lệ thuộc tư duy</p>
+                  <p class="text-slate-600"><strong>Giải pháp:</strong> Chỉ dùng AI gợi ý dàn ý, tự viết lại bằng văn phong cá nhân và khai báo minh bạch cuối bài.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-lavender-200 space-y-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lavender-100 text-lavender-700">Thách thức 3 • Data Privacy</span>
+                  <p class="font-heading font-bold text-slate-800 pt-1">Rò rỉ dữ liệu cá nhân & Tài liệu nội bộ</p>
+                  <p class="text-slate-600"><strong>Giải pháp:</strong> Ẩn danh hóa toàn bộ thông tin định danh trước khi đặt Prompt và tắt lưu lịch sử huấn luyện khi cần thiết.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-sky-200 space-y-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-ice-100 text-sky-700">Thách thức 4 • Bias & Copyright</span>
+                  <p class="font-heading font-bold text-slate-800 pt-1">Thiên kiến dữ liệu & Bản quyền sáng tạo</p>
+                  <p class="text-slate-600"><strong>Giải pháp:</strong> Đối chiếu đa nguồn trong nước – quốc tế và dùng công cụ có giấy phép giáo dục hợp lệ.</p>
+                </div>
+              </div>
+            `,
+            slotId: "p6-step-1",
+            imageCaption: "Hình 6.1: Minh chứng thực hành kiểm chứng chéo số liệu/trích dẫn của AI với nguồn khoa học gốc",
+            imageHint: "Chèn ảnh chụp màn hình đối chiếu câu trả lời của AI với tài liệu chính thống"
+          },
+          {
+            stepTitle: "Phần 2: Xây dựng Bộ 6 Nguyên tắc Sử dụng AI Có Trách Nhiệm của Cá nhân",
+            detail: `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+                <div class="p-3.5 rounded-2xl bg-lavender-50/70 border border-lavender-200 space-y-1">
+                  <p class="font-heading font-bold text-lavender-700">Nguyên tắc 1: Con người giữ vai trò chủ thể tư duy</p>
+                  <p>AI chỉ là công cụ hỗ trợ gợi mở ý tưởng và cấu trúc; mọi lập luận khoa học, phân tích số liệu và kết luận cuối cùng phải xuất phát từ tư duy độc lập của bản thân.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1">
+                  <p class="font-heading font-bold text-sky-700">Nguyên tắc 2: Kiểm chứng 100% sự thật và trích dẫn gốc</p>
+                  <p>Không bao giờ tin tuyệt đối vào số liệu hoặc tài liệu tham khảo do AI cung cấp nếu chưa đối chiếu trực tiếp với giáo trình, bài báo có DOI hoặc văn bản chính thống.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blush-50/70 border border-rose-200 space-y-1">
+                  <p class="font-heading font-bold text-rose-700">Nguyên tắc 3: Minh bạch hóa việc sử dụng AI</p>
+                  <p>Luôn công khai rõ công cụ AI đã dùng, mục đích sử dụng và câu lệnh chính trong phần phụ lục hoặc lời tuyên bố minh bạch của sản phẩm học tập.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-ice-50/70 border border-sky-200 space-y-1">
+                  <p class="font-heading font-bold text-sky-700">Nguyên tắc 4: Nghiêm cấm sao chép nguyên văn (Zero Copy-Paste)</p>
+                  <p>Không sao chép nguyên đoạn văn do AI viết để nộp bài; luôn tiêu hóa thông tin, biên tập lại bằng văn phong cá nhân và tuân thủ quy chế đào tạo của ĐHQGHN.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-lavender-50/70 border border-lavender-200 space-y-1">
+                  <p class="font-heading font-bold text-lavender-700">Nguyên tắc 5: Bảo vệ an toàn thông tin và quyền riêng tư</p>
+                  <p>Không đưa thông tin định danh cá nhân (MSSV, số điện thoại, địa chỉ) hoặc dữ liệu nghiên cứu nội bộ chưa công bố lên các nền tảng AI công cộng.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blush-50/70 border border-rose-200 space-y-1">
+                  <p class="font-heading font-bold text-rose-700">Nguyên tắc 6: Tôn trọng bản quyền và tính đa dạng tri thức</p>
+                  <p>Không yêu cầu AI mô phỏng trái phép tác phẩm có bản quyền của tác giả khác; chủ động rà soát thiên kiến văn hóa – địa lý để đảm bảo tính khách quan khoa học.</p>
+                </div>
+              </div>
+            `,
+            slotId: "p6-step-2",
+            imageCaption: "Hình 6.2: Minh chứng sơ đồ / bản cam kết Bộ 6 Nguyên tắc Liêm chính Học thuật Cá nhân",
+            imageHint: "Chèn ảnh chụp sơ đồ tư duy hoặc bảng cam kết 6 nguyên tắc sử dụng AI có trách nhiệm"
+          },
+          {
+            stepTitle: "Phần 3: Thực hành tuyên bố minh bạch sử dụng AI (AI Disclosure Statement)",
+            detail: `
+              <div class="p-4 rounded-2xl bg-blush-50/60 border border-dashed border-lavender-300 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <p class="font-heading font-bold text-slate-800">📝 Mẫu tuyên bố minh bạch sử dụng AI áp dụng cuối các báo cáo & sản phẩm học phần:</p>
+                <p class="italic">“Trong quá trình thực hiện sản phẩm này, tác giả có sử dụng công cụ Google Gemini và Canva AI để hỗ trợ gợi ý cấu trúc trình bày, rút gọn nội dung thẻ thông tin và phác thảo biểu tượng minh họa. Toàn bộ nội dung khoa học, số liệu trích dẫn và bố cục cuối cùng đã được tác giả kiểm chứng, biên tập và chịu trách nhiệm hoàn toàn.”</p>
+              </div>
+            `,
+            slotId: "p6-step-3",
+            imageCaption: "Hình 6.3: Minh chứng phần phụ lục kê khai Prompt và tuyên bố minh bạch AI trong bài nộp",
+            imageHint: "Chèn ảnh chụp phần phụ lục kê khai sử dụng AI trong tài liệu báo cáo"
+          }
+        ],
+        summary: "Sử dụng AI có trách nhiệm chính là thước đo bản lĩnh và đạo đức học thuật của sinh viên thời đại số: biết tận dụng sức mạnh công nghệ để nâng cao năng suất nhưng luôn giữ vững sự trung thực, tư duy phản biện và dấu ấn tri thức cá nhân."
+      }
+    ];
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG & HIỂN THỊ TRANG (MỞ LÁ THƯ / GIỚI THIỆU / DỰ ÁN / TỔNG KẾT)
+    // =========================================================================
+    function openLetter() {
+      const wrapper = document.getElementById('envelope-wrapper');
+      const screen = document.getElementById('envelope-screen');
+      const main = document.getElementById('portfolio-main');
+      if (wrapper) wrapper.classList.add('envelope-opened');
+      setTimeout(() => {
+        if (screen) screen.classList.add('hidden');
+        if (main) {
+          main.classList.remove('hidden');
+          requestAnimationFrame(() => main.classList.remove('opacity-0'));
+        }
+        navigateTo('intro');
+      }, 450);
+    }
+
+    function closeLetter() {
+      const wrapper = document.getElementById('envelope-wrapper');
+      const screen = document.getElementById('envelope-screen');
+      const main = document.getElementById('portfolio-main');
+      if (wrapper) wrapper.classList.remove('envelope-opened');
+      if (main) {
+        main.classList.add('opacity-0');
+        setTimeout(() => {
+          main.classList.add('hidden');
+          if (screen) screen.classList.remove('hidden');
+        }, 250);
+      }
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-[#CDB4DB]', 'via-[#FFAFCC]', 'to-[#A2D2FF]', 'text-white', 'shadow-xs');
+        btn.classList.add('text-slate-600', 'hover:text-rose-700');
+      });
+
+      const activeBtn = document.getElementById('nav-' + viewName);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:text-rose-700');
+        activeBtn.classList.add('bg-gradient-to-r', 'from-[#CDB4DB]', 'via-[#FFAFCC]', 'to-[#A2D2FF]', 'text-white', 'shadow-xs');
+      }
+
+      if (viewName === 'projects') {
+        showProjectsHub();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // RENDER DANH SÁCH 6 DỰ ÁN & TRANG CON CHI TIẾT ĐỒNG NHẤT
+    // =========================================================================
+    function getThemeClasses(theme) {
+      if (theme === 'sky') {
+        return {
+          border: 'border-sky-200 hover:border-sky-300',
+          badge: 'bg-ice-200 text-sky-700',
+          iconBg: 'bg-ice-100 text-sky-700'
+        };
+      }
+      if (theme === 'lavender') {
+        return {
+          border: 'border-lavender-200 hover:border-lavender-300',
+          badge: 'bg-lavender-100 text-lavender-700',
+          iconBg: 'bg-lavender-100 text-lavender-700'
+        };
+      }
+      return {
+        border: 'border-rose-200 hover:border-rose-300',
+        badge: 'bg-blush-200 text-rose-700',
+        iconBg: 'bg-blush-100 text-rose-700'
+      };
+    }
+
+    function renderProjectsHub() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      grid.innerHTML = projectsData.map(p => {
+        const tc = getThemeClasses(p.theme);
+        return `
+          <div onclick="openProjectDetail(${p.id})" class="group bg-white rounded-3xl border-2 ${tc.border} p-6 shadow-sm hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold ${tc.badge}">${p.badge}</span>
+                <div class="w-10 h-10 rounded-2xl ${tc.iconBg} flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-800 group-hover:text-rose-700 transition-colors leading-snug">
+                  ${p.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  ${p.shortDesc}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-dashed border-lavender-200 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tools.map(t => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">${t}</span>`).join('')}
+              </div>
+              <div class="flex items-center justify-between text-xs font-heading font-bold text-sky-700 group-hover:translate-x-1 transition-transform">
+                <span>Mở xem chi tiết ${p.shortTitle} (${p.steps.length} ${p.stepPrefix.toLowerCase()})</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showProjectsHub() {
+      currentProjectId = null;
+      isAllOverviewMode = false;
+      const hub = document.getElementById('projects-hub');
+      const detail = document.getElementById('project-detail');
+      if (hub) hub.classList.remove('hidden');
+      if (detail) detail.classList.add('hidden');
+      renderProjectsHub();
+    }
+
+    function renderSubpagePills(activeId) {
+      const pills = document.getElementById('subpage-pills');
+      if (!pills) return;
+
+      const itemsHtml = projectsData.map(p => {
+        const isActive = !isAllOverviewMode && p.id === activeId;
+        const cls = isActive
+          ? 'bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white shadow-xs'
+          : 'bg-blush-50 hover:bg-blush-100 text-slate-600 border border-lavender-200';
+        return `<button onclick="openProjectDetail(${p.id})" class="px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-all ${cls}">${p.shortTitle}</button>`;
+      }).join('');
+
+      const allCls = isAllOverviewMode
+        ? 'bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white shadow-xs'
+        : 'bg-ice-50 hover:bg-ice-100 text-sky-700 border border-sky-200';
+
+      pills.innerHTML = itemsHtml + `<button onclick="openAllProjectsOverview()" class="px-3 py-1.5 rounded-full text-xs font-heading font-semibold whitespace-nowrap transition-all ${allCls}">Tất cả 6 bài</button>`;
+    }
+
+    function buildSingleProjectHtml(p) {
+      const tc = getThemeClasses(p.theme);
+      const totalSteps = p.steps.length;
+      const prefix = p.stepPrefix || 'Phần';
+
+      const filteredSteps = currentStepFilter === 'all'
+        ? p.steps.map((s, idx) => ({ ...s, index: idx + 1 }))
+        : p.steps.map((s, idx) => ({ ...s, index: idx + 1 })).filter(s => s.index === currentStepFilter);
+
+      const stepFilterBar = `
+        <div class="p-4 rounded-2xl bg-blush-50/70 border border-rose-200 space-y-2.5 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-heading font-bold text-rose-700">📌 Chọn xem nhanh từng ${prefix.toLowerCase()} thực hành (1 – ${totalSteps}):</span>
+            <button onclick="setStepFilter('all')" class="px-3 py-1 rounded-full text-xs font-heading font-semibold ${currentStepFilter === 'all' ? 'bg-rose-600 text-white' : 'bg-white text-rose-700 border border-rose-200'}">
+              Hiển thị tất cả ${totalSteps} ${prefix.toLowerCase()}
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.steps.map((_, idx) => {
+              const num = idx + 1;
+              const active = currentStepFilter === num;
+              return `<button onclick="setStepFilter(${num})" class="w-8 h-8 rounded-xl text-xs font-mono font-bold transition-all ${active ? 'bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF] text-white shadow-xs' : 'bg-white hover:bg-ice-50 text-slate-700 border border-lavender-200'}">${num}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const stepsListHtml = filteredSteps.map(s => `
+        <div class="p-5 sm:p-6 rounded-3xl bg-white border border-lavender-200 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold ${tc.badge}">${prefix} ${s.index}/${totalSteps}</span>
+            <h4 class="font-heading font-bold text-base sm:text-lg text-slate-800">${s.stepTitle}</h4>
+          </div>
+          <div class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${s.detail}
+          </div>
+          ${renderImageSlot(s.slotId, s.imageCaption, s.imageHint)}
+        </div>
+      `).join('');
+
+      const bodyHtml = `
+        <div class="space-y-6">
+          <div class="p-5 rounded-3xl bg-blush-50/70 border border-rose-200 space-y-1.5">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-rose-700">🎯 Mục tiêu bài thực hành</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${p.goal}</p>
+          </div>
+          ${p.frameworkHtml || ''}
+          ${isAllOverviewMode ? '' : stepFilterBar}
+          <div class="space-y-6">
+            ${stepsListHtml}
+          </div>
+          <div class="p-5 rounded-3xl bg-gradient-to-r from-ice-50 via-white to-lavender-50 border-2 border-sky-200 space-y-1.5">
+            <h4 class="font-heading font-bold text-sm sm:text-base text-sky-700">✨ Kết luận & Giá trị ứng dụng</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${p.summary}</p>
+          </div>
+        </div>
+      `;
+
+      const prevBtn = p.id > 1
+        ? `<button onclick="openProjectDetail(${p.id - 1})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-semibold bg-white hover:bg-blush-50 text-slate-700 border border-lavender-200">← Bài ${p.id - 1}</button>`
+        : `<span></span>`;
+      const nextBtn = p.id < projectsData.length
+        ? `<button onclick="openProjectDetail(${p.id + 1})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]">Sang Bài ${p.id + 1} →</button>`
+        : `<button onclick="navigateTo('summary')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-semibold text-white bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]">Sang Phần III • Tổng kết →</button>`;
+
+      return `
+        <div class="h-2 bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]"></div>
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-dashed border-lavender-200">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold ${tc.badge}">${p.badge}</span>
+              <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-800">${p.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-500">${p.subtitle}</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl ${tc.iconBg} flex items-center justify-center shrink-0">
+              <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="editable-doc-area">
+            ${bodyHtml}
+          </div>
+
+          ${isAllOverviewMode ? '' : `
+            <div class="pt-5 border-t border-dashed border-lavender-200 flex items-center justify-between no-print">
+              ${prevBtn}
+              ${nextBtn}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openProjectDetail(projectId) {
+      currentProjectId = projectId;
+      isAllOverviewMode = false;
+      currentStepFilter = 'all';
+
+      const hub = document.getElementById('projects-hub');
+      const detail = document.getElementById('project-detail');
+      const content = document.getElementById('project-detail-content');
+
+      if (hub) hub.classList.add('hidden');
+      if (detail) detail.classList.remove('hidden');
+
+      renderSubpagePills(projectId);
+      const proj = projectsData.find(x => x.id === projectId);
+      if (proj && content) {
+        content.innerHTML = buildSingleProjectHtml(proj);
+      }
+
+      if (document.body.classList.contains('edit-mode')) applyEditModeToDom(true);
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setStepFilter(filterVal) {
+      currentStepFilter = filterVal;
+      refreshCurrentProjectView();
+    }
+
+    function openAllProjectsOverview() {
+      isAllOverviewMode = true;
+      currentProjectId = null;
+      currentStepFilter = 'all';
+
+      const hub = document.getElementById('projects-hub');
+      const detail = document.getElementById('project-detail');
+      const content = document.getElementById('project-detail-content');
+
+      if (hub) hub.classList.add('hidden');
+      if (detail) detail.classList.remove('hidden');
+
+      renderSubpagePills(null);
+
+      if (content) {
+        content.innerHTML = `
+          <div class="h-2 bg-gradient-to-r from-[#CDB4DB] via-[#FFAFCC] to-[#A2D2FF]"></div>
+          <div class="p-6 sm:p-8 space-y-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-lavender-200">
+              <div>
+                <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-800">Tổng Hợp Trọn Vẹn 6 Bài Thực Hành (Bài 1 – Bài 6)</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Chế độ xem liền mạch toàn bộ 6 bài (thuận tiện khi đối chiếu hoặc xuất file PDF nộp bài)</p>
+              </div>
+              <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-semibold bg-ice-100 hover:bg-ice-200 text-sky-700 border border-sky-300">
+                <span>🖨️</span> <span>In / Lưu PDF</span>
+              </button>
+            </div>
+            ${projectsData.map(p => `
+              <div class="rounded-3xl border-2 border-lavender-200 overflow-hidden">
+                ${buildSingleProjectHtml(p)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (document.body.classList.contains('edit-mode')) applyEditModeToDom(true);
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // XỬ LÝ TẢI ẢNH, KÉO THẢ ẢNH & DÁN URL VÀO TỪNG KHUNG CHỜ
+    // =========================================================================
+    function refreshCurrentProjectView() {
+      if (isAllOverviewMode) {
+        openAllProjectsOverview();
+      } else if (currentProjectId) {
+        const proj = projectsData.find(x => x.id === currentProjectId);
+        const content = document.getElementById('project-detail-content');
+        if (proj && content) {
+          content.innerHTML = buildSingleProjectHtml(proj);
+          if (document.body.classList.contains('edit-mode')) applyEditModeToDom(true);
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
+    function saveImageToSlot(slotId, dataUrl) {
+      imageSlotsData[slotId] = dataUrl;
+      try {
+        localStorage.setItem(IMAGES_STORAGE_KEY, JSON.stringify(imageSlotsData));
+      } catch (e) {
+        showToast('Ảnh đã chèn vào trang (hãy bấm Lưu HTML để lưu tệp vĩnh viễn)!');
+      }
+      if (slotId === 'intro-avatar') {
+        renderIntroAvatar();
+        showToast('Đã cập nhật ảnh chân dung cá nhân!');
+      } else {
+        refreshCurrentProjectView();
+        showToast('Đã chèn hình minh chứng!');
+      }
+    }
+
+    function triggerSlotFileUpload(slotId) {
+      activeUploadSlotId = slotId;
+      const input = document.getElementById('global-image-file-input');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function compressAndStoreImageFile(file, slotId) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 1400;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          saveImageToSlot(slotId, compressedDataUrl);
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleGlobalFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file && activeUploadSlotId) {
+        compressAndStoreImageFile(file, activeUploadSlotId);
+      }
+    }
+
+    function handleSlotDrop(event, slotId) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('dropzone-highlight');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) {
+        compressAndStoreImageFile(file, slotId);
+      }
+    }
+
+    function openImageUrlModal(slotId) {
+      activeUrlSlotId = slotId;
+      const modal = document.getElementById('image-url-modal');
+      const input = document.getElementById('image-url-input');
+      if (input) input.value = imageSlotsData[slotId] && imageSlotsData[slotId].startsWith('http') ? imageSlotsData[slotId] : '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeImageUrlModal() {
+      const modal = document.getElementById('image-url-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmImageUrlModal() {
+      const input = document.getElementById('image-url-input');
+      const url = input ? input.value.trim() : '';
+      if (url && activeUrlSlotId) {
+        saveImageToSlot(activeUrlSlotId, url);
+      }
+      closeImageUrlModal();
+    }
+
+    function removeSlotImage(slotId) {
+      delete imageSlotsData[slotId];
+      try {
+        localStorage.setItem(IMAGES_STORAGE_KEY, JSON.stringify(imageSlotsData));
+      } catch (e) {}
+      if (slotId === 'intro-avatar') {
+        renderIntroAvatar();
+        showToast('Đã gỡ ảnh chân dung!');
+      } else {
+        refreshCurrentProjectView();
+        showToast('Đã gỡ ảnh khỏi khung!');
+      }
+    }
+
+    // =========================================================================
+    // CHẾ ĐỘ TỰ CHỈNH SỬA TRỰC TIẾP & XUẤT FILE HTML HOÀN CHỈNH
+    // =========================================================================
+    function applyEditModeToDom(enabled) {
+      document.querySelectorAll('.editable-field, .editable-doc-area').forEach(el => {
+        el.setAttribute('contenteditable', enabled ? 'true' : 'false');
+      });
+    }
+
+    function toggleEditMode() {
+      const isEditing = document.body.classList.toggle('edit-mode');
+      const label = document.getElementById('label-toggle-edit');
+      applyEditModeToDom(isEditing);
+      if (label) label.textContent = isEditing ? 'Xong sửa' : 'Chỉnh sửa';
+      if (!isEditing) {
+        saveEditableFields();
+        showToast('Đã lưu nội dung chỉnh sửa!');
+      } else {
+        showToast('Đang bật chế độ chỉnh sửa trực tiếp!');
+      }
+    }
+
+    function saveEditableFields() {
+      const saved = {};
+      document.querySelectorAll('.editable-field[data-edit-id]').forEach(el => {
+        saved[el.getAttribute('data-edit-id')] = el.innerHTML;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {}
+    }
+
+    function restoreEditableFields() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        Object.keys(saved).forEach(id => {
+          const el = document.querySelector(`.editable-field[data-edit-id="${id}"]`);
+          if (el) el.innerHTML = saved[id];
+        });
+      } catch (e) {}
+    }
+
+    function exportEditedHtml() {
+      if (document.body.classList.contains('edit-mode')) {
+        toggleEditMode();
+      }
+      saveEditableFields();
+
+      const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const bakedReplacement = 'const BAKED_IMAGES = ' + JSON.stringify(imageSlotsData) + ';';
+      const finalHtml = rawHtml.replace(/const BAKED_IMAGES = \{[\s\S]*?\};/, bakedReplacement);
+
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'DigitalPortfolio_HoHienMai_26001845.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file DigitalPortfolio_HoHienMai_26001845.html!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notify');
+      const text = document.getElementById('toast-notify-text');
+      if (text) text.textContent = msg;
+      if (toast) {
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+    }
+
+    // =========================================================================
+    // HIỆU ỨNG BÔNG HOA NHỎ 5 CÁNH & LÁ PASTEL RƠI NHẸ NHÀNG (CÓ NÚT BẬT/TẮT)
+    // =========================================================================
+    let petalsEnabled = true;
+    const canvas = document.getElementById('falling-petals-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let particles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initPetals() {
+      resizeCanvas();
+      const flowerColors = ['#FFC8DD', '#FFAFCC', '#E2D2EC', '#BDE0FE'];
+      const leafColors = ['#A2D2FF', '#CDB4DB', '#FFC8DD', '#B8E0D2'];
+
+      particles = Array.from({ length: 28 }, (_, idx) => {
+        const isFlower = idx % 2 === 0;
+        return {
+          type: isFlower ? 'flower' : 'leaf',
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: isFlower ? (5.5 + Math.random() * 4.5) : (5 + Math.random() * 5),
+          speedY: 0.45 + Math.random() * 0.85,
+          speedX: -0.35 + Math.random() * 0.7,
+          angle: Math.random() * Math.PI * 2,
+          spin: -0.02 + Math.random() * 0.04,
+          color: isFlower
+            ? flowerColors[Math.floor(Math.random() * flowerColors.length)]
+            : leafColors[Math.floor(Math.random() * leafColors.length)]
+        };
+      });
+    }
+
+    function drawMiniBlossom(ctx, size, color) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * 2 * Math.PI) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -size * 0.72, size * 0.44, size * 0.68, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#FFF7D6';
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawMiniLeaf(ctx, size, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size, size * 0.54, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.7, 0);
+      ctx.lineTo(size * 0.7, 0);
+      ctx.stroke();
+    }
+
+    function animatePetals() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (petalsEnabled) {
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.35;
+          p.angle += p.spin;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = 0.78;
+          if (p.type === 'flower') {
+            drawMiniBlossom(ctx, p.size, p.color);
+          } else {
+            drawMiniLeaf(ctx, p.size, p.color);
+          }
+          ctx.restore();
+        });
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    function togglePetalsEffect() {
+      petalsEnabled = !petalsEnabled;
+      const btn = document.getElementById('btn-toggle-petals');
+      if (btn) {
+        btn.style.opacity = petalsEnabled ? '1' : '0.6';
+      }
+      showToast(petalsEnabled ? 'Đã bật hiệu ứng hoa & lá rơi 🌸🍃' : 'Đã tắt hiệu ứng hoa & lá rơi');
+    }
+
+    document.addEventListener('click', function(e) {
+      const burst = document.createElement('div');
+      burst.className = 'pixel-paw-burst';
+      burst.style.left = e.clientX + 'px';
+      burst.style.top = e.clientY + 'px';
+      burst.innerHTML = `<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32' shape-rendering='crispEdges'><path d='M10 5h4v1h1v5h-1v1h-4v-1H9V6h1V5zm8 0h4v1h1v5h-1v1h-4v-1h-1V6h1V5zM5 11h4v1h1v5H9v1H5v-1H4v-5h1v-1zm18 0h4v1h1v5h-1v1h-4v-1h-1v-5h1v-1zM12 15h8v1h2v1h1v2h1v5h-1v1h-5v-1h-4v1H9v-1H8v-5h1v-2h1v-1h2v-1z' fill='%23CC5E8B'/><path d='M10 6h4v5h-4V6zm8 0h4v5h-4V6zM5 12h4v5H5v-5zm18 0h4v5h-4v-5zM12 16h8v1h2v2h1v5h-5v-1h-4v1H9v-5h1v-2h2v-1z' fill='%23FFAFCC'/></svg>`;
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 850);
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      initThemeFromStorage();
+      restoreEditableFields();
+      renderIntroAvatar();
+      renderProjectsHub();
+      initPetals();
+      animatePetals();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
